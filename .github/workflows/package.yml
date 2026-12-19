@@ -1,8 +1,8 @@
-name: package
+﻿name: package
 
 # Packaging action for h7000 (docs/porting/packaging.md).
 #
-# The firmware checkout is N1709/uefi-h7000. The manual run needs the device
+# The firmware checkout is CHmojin/uefi-h7000. The manual run needs the device
 # platform seed and produces images tied to one device. While the first build is
 # being brought up, a push to main also runs it so the failure annotations are
 # available without a manual dispatch. Remove the push trigger after bring-up.
@@ -51,7 +51,7 @@ jobs:
           submodules: false
       - uses: actions/checkout@v4
         with:
-          repository: N1709/uefi-h7000   # this board's firmware checkout
+          repository: CHmojin/uefi-h7000   # this board's firmware checkout
           path: uefi-h7000
           # Only [firmware] submodules are needed; the driver initializes them
           # one by one. A recursive checkout also pulls Mu_Basecore's optional

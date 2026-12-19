@@ -532,6 +532,7 @@ findings = [
   "Host-side checks in check-h7000.sh verify the iOS 16 profile resolution, ADT generation, and the storage (H7000Block + H7000Sdhci), display (H7000Display), input (H7000Input) and GPU (H7000Gpu) host models.",
   "The diagnostics path resolves only the iOS 16 profile and the 58-patch 8796 series; the iPadOS profile is not installed or selected.",
   "unixnu.lock now pins xnu commit 1b191cb5 (xnu-8796.141.3) instead of the iPadOS 10063 commit that the copied profile named.",
+  "The resolved source lock unixnu.lock now pins h7000-android-dt to bc6b56d9fce81303a30f24e057e1044d2288b749 (CHmojin/h7000-4.19-kernel, overlay/arch/arm64/boot/dts/vendor/qcom/eebbk); the previous whyred pin d85fa37d was a tree that does not describe this board.",
 ]
 completion = [
   "Every claimed milestone has a reproducible command, a matching revision and an accessible log.",

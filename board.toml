@@ -1,0 +1,100 @@
+schema_version = 2
+
+# BBK S5 (h7000), Qualcomm SDM660.
+# Hardware values: H7000 device tree read from the unit's own h7000.dtb
+# (Platform/Bbkedu/sdm660/FdtBlob_compat/h7000.dtb) and the eMMC GPT read on
+# the device on 2026-12-19 (see docs/H7000_GPT事实.md in the workspace).
+# Target image: unmodified iPad7,1 (iPad Pro 12.9-inch 2nd gen) / iPadOS 16.6.1 / 20G81, 4 KiB pages.
+# Kryo 260 is ARMv8.0 without pointer authentication, matching arm64.
+
+[board]
+name = "h7000"
+soc = "SDM660"
+soc_source = "sdm660"
+os_profile = "ipados-16.6.1-20G81"
+description = "BBK S5 (h7000)"
+kit = "h7000"
+
+[components]
+include = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "XnuPrelink", "DarwinBoot"]
+
+[userdata]
+# GPT entry "userdata" on the eMMC, 512-byte sectors (read from the device
+# GPT on 2026-12-19; partition 13 of 59). first_lba 58720256, last 122142686.
+first_lba = 0x3800000
+last_lba = 0x747bfde
+lba_bytes = 512
+
+[kernel]
+defconfig = "h7000_defconfig"
+config_fragments = ["arch:configs/common.config", "soc:configs/sdm660.config", "os:configs/ios.config"]
+patch_series = ["arch:patches/xnu/series", "soc:patches/xnu/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+[device_tree]
+source = "device:dts/h7000.dts"
+include_dirs = ["soc:dts"]
+
+[firmware]
+# Firmware checkout: CHmojin/uefi-h7000, a fork of N1709/uefi-whyred (which is
+# itself a UniXNU/uefi-sheng fork). The first
+# build is vendor-free: GOP over the ABL framebuffer, FDT memory expansion,
+# UniXNU RamDisk/DarwinBoot and no Binaries/<device> DXE. Nothing is flashed
+# by this repository's boot path: the device is booted with "fastboot boot"
+# only.
+config = "h7000"
+dsc = "Platforms/Xiaomi/h7000Pkg/h7000.dsc"
+fd = "Build/h7000Pkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+# Compiles dts/h7000.dts into <tree>/dts/h7000.dtb, the tree [bootimg] appends.
+preflight = ["scripts/build-h7000-dtb.py"]
+submodules = ["Common/Mu", "Common/Mu_OEM_Sample", "Silicium-ACPI", "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl"]
+packages = ["{uefi}", "{uefi}/Platforms/Xiaomi", "{tree}/package", "{tree}/drivers/DarwinBoot", "{edk2}", "{uefi}/Common/Mu", "{uefi}/Common/Mu_OEM_Sample", "{uefi}/Silicon/Qualcomm", "{uefi}/Silicon/Silicium", "{uefi}/Silicium-ACPI", "{uefi}/Silicium-ACPI/Platforms/Xiaomi", "{uefi}/Silicium-ACPI/Silicon/Qualcomm"]
+
+[firmware.defines]
+# SiliciumPkg tests $(ENABLE_SECUREBOOT) in C preprocessor expressions; the
+# value must be a number even when secure boot is off.
+ENABLE_SECUREBOOT = "0"
+
+[payload]
+volume = "H7000ESP"
+size_mib = 192
+loader = "firmware"
+title = "UniXNU"
+dram_size = "0x80000000"
+panic_screen = true
+kernel_args = ["-v", "serial=3", "debug=0x14e"]
+
+[payload.adt]
+# Software platform identity, not an Apple chip ID. The board seed is supplied
+# at build time through --unique-chip-id / UNIXNU_UNIQUE_CHIP_ID.
+chip_id = "660"
+owned_memory_size = "0x40000000"
+packed_data_ramdisk = true
+unique_chip_id = "required"
+
+[bootimg]
+# scripts/build-h7000-dtb.py writes this file into the build tree before the
+# firmware step. One "unixnu build" then produces a single boot.img: BootShim
+# plus SILICIUM_UEFI.fd and the DTB in the kernel field, payload.img in the
+# ramdisk field.
+dtb = "dts/h7000.dtb"
+# The splash reservation is already the value the vendor bootloader leaves for
+# the kernel: 0x9d400000 + 36 MiB.
+[[bootimg.dtb_node]]
+path = "/reserved-memory/splash_region"
+props = [
+  { name = "label", type = "s", value = "cont_splash_region" },
+  { name = "reg", type = "x", value = ["0x0", "0x9d400000", "0x0", "0x2400000"] },
+]
+
+[package]
+# The UniXNU checkout, relative to this repository: scripts/package.sh reads it.
+unixnu = "../UniXNU"
+
+[package.defconfig]
+"ipados-16.6.1-20G81" = "h7000_defconfig"
+
+# The iOS 16 target uses XNU 8796, whose start.s, MakeInc.kernel and pmap
+# differ from the 10063 source the upstream arm64 series targets. This profile
+# uses a series that replaces or omits the incompatible patches (see NOTES.md).
+[os_overrides."ipados-16.6.1-20G81".kernel]
+patch_series = ["os:patches/xnu/series"]

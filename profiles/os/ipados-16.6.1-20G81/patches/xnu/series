@@ -1,0 +1,65 @@
+# XNU 8796 (iOS 16) series: the upstream arm64 list with the patches that
+# only match the 10063 source replaced or omitted, plus the LLVM/iig fixes;
+# see NOTES.md.
+device:patches/xnu/new-clang-drop-removed-auto-var-init-flag.patch
+device:patches/xnu/uio-stackbuf-alignment.patch
+device:patches/xnu/iig-kernel-content.patch
+device:patches/xnu/arm64-nonapple-kpc-stub.patch
+device:patches/xnu/arm64-nonapple-pmap-stub.patch
+device:patches/xnu/apple-only-cpu-tunables.patch
+arch:../../../patches/xnu/architectural-timer-entry.patch
+arch:../../../patches/xnu/armvirt-platform-personality.patch
+arch:../../../patches/xnu/cxx-flag-dependencies.patch
+arch:../../../patches/xnu/disabled-deferred-reclaim.patch
+device:patches/xnu/external-archive-dependencies.patch
+arch:../../../patches/xnu/kernel-sdk-root.patch
+arch:../../../patches/xnu/local-availability.patch
+arch:../../../patches/xnu/mockfs-intermediate-lookup.patch
+arch:../../../patches/xnu/mockfs-memory-device-width.patch
+arch:../../../patches/xnu/mockfs-statfs.patch
+arch:../../../patches/xnu/mockfs-test-file.patch
+arch:../../../patches/xnu/mockfs-typed-allocation.patch
+arch:../../../patches/xnu/native-4k-bootstrap-capacity.patch
+arch:../../../patches/xnu/native-4k-signature-hash-cache.patch
+arch:../../../patches/xnu/native-4k-user-abi.patch
+device:patches/xnu/native-aes-personality.patch
+arch:../../../patches/xnu/native-arm-pan.patch
+arch:../../../patches/xnu/native-dt-panic-region.patch
+arch:../../../patches/xnu/native-lookup-trace.patch
+arch:../../../patches/xnu/native-priv-work-interval.patch
+arch:../../../patches/xnu/native-quiet-managed-page-report.patch
+arch:../../../patches/xnu/native-text-fixup.patch
+arch:../../../patches/xnu/native-trust-cache-runtime.patch
+arch:../../../patches/xnu/native-union-getattrlistbulk.patch
+arch:../../../patches/xnu/native-union-lower-directory.patch
+arch:../../../patches/xnu/native-work-interval-soft-fail.patch
+arch:../../../patches/xnu/native-work-interval-trace.patch
+arch:../../../patches/xnu/native-work-interval-instance.patch
+arch:../../../patches/xnu/non-apple-cache-monitor.patch
+arch:../../../patches/xnu/non-apple-iommu-bootstrap.patch
+arch:../../../patches/xnu/non-apple-pmap-field.patch
+arch:../../../patches/xnu/null-root-media.patch
+arch:../../../patches/xnu/offline-component-load-probes.patch
+arch:../../../patches/xnu/offline-legacy-start.patch
+arch:../../../patches/xnu/offline-native-gpu-broker.patch
+arch:../../../patches/xnu/offline-owner-boot-manifest.patch
+arch:../../../patches/xnu/offline-owner-cache-carrier.patch
+arch:../../../patches/xnu/offline-owner-root-binding-audit.patch
+arch:../../../patches/xnu/offline-owner-root-crypto-probe.patch
+device:patches/xnu/offline-owner-systemos-mount.patch
+arch:../../../patches/xnu/offline-owner-z-air-init.patch
+arch:../../../patches/xnu/offline-pgz-alignment-probe.patch
+# omitted for 8796: pgz-aligned-validation.patch
+# omitted for 8796: public-entitlements-header.patch
+# omitted for 8796: published-freezer-condition.patch
+arch:../../../patches/xnu/source-corecrypto14-bootstrap.patch
+device:patches/xnu/source-machine-layer.patch
+arch:../../../patches/xnu/source-pthread-bootstrap.patch
+arch:../../../patches/xnu/zzw-native-adreno-sandbox-grant.patch
+arch:../../../patches/xnu/zzwb-native-sandbox-grant-set-properties.patch
+device:patches/xnu/zzx-pmap-sync-64bit-pa.patch
+arch:../../../patches/xnu/zzy-native-gpu-addon-mount.patch
+arch:../../../patches/xnu/zzy-staged-system-apps.patch
+arch:../../../patches/xnu/zzyb-native-cryptex-os-view.patch
+arch:../../../patches/xnu/zzyc-owner-skip-launch-constraints.patch
+# omitted for 8796: zzz-boot-progress.patch

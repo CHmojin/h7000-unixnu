@@ -58,6 +58,8 @@ findings = [
   "The pinned XnuPrelink emitter refused the 20G81 kernelcache in instruction_inventory: com.apple.kec.Libm keeps a 1228-byte math table inside __TEXT_EXEC (0xfffffff00594a054..0xfffffff00594b520) whose words decode as TBZ branches to external addresses. The table identity (prefix 0000807f0000004100008040db0f493f, sha256 73df5b75...85f) is the one the mondrian and houji boards register; it is added as a known inline pool, and with it instruction_inventory completes on the 20G81 image (236796 PC-relative encodings, 10 known inline pools).",
   "The first full package run succeeded on GitHub Actions (run 50469517120, commit ec54055b): XNU 8796.141.3 kernel link, the 59-patch series, the 20G81 prelink with the vendored package/prelink wrapper, the 192 MiB payload and the h7000 firmware all completed; boot.img kernel.macho sha256 86f39f4fbd78089f010f4ae34f705d038be71055ab1c3e9f37e88d3a2a06c181.",
   "README.md, NOTES.md, HANDOFF.md, AGENTS.md and the source comments were rewritten to the H7000 (BBK S5) facts: SDM660/SDA660 msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, 512-byte userdata LBA window; no whyred/SDM636 values remain as board facts.",
+  "The unit fastboot answers a 197 MiB boot image with Failed to load/authenticate boot image: 00000050 and the boot partition is 64 MiB (getvar partition-size:boot 0x4000000): board.toml [payload] size_mib is now 56 so the whole boot.img (kernel ~0.6 MiB + 56 MiB payload) fits under the boot partition, matching the SDM660 clover port.",
+  "The stock boot/recovery images use header v1 with kernel_offset 0x8000, ramdisk_offset 0x1000000, tags_offset 0x100 and page 4096. The mkbootimg default tags_offset 0x1e00000 put the ABL DTB at 0x81e00000 inside the ramdisk at 0x81000000; board.toml [bootimg.image] now sets the stock offsets so the DTB lands at 0x80000100.",
 ]
 completion = [
   "unixnu status resolves arch arm64, soc sdm660, OS ipados-16.6.1-20G81 and device h7000 with no missing source.",
@@ -519,6 +521,7 @@ findings = [
   "package/prelink is a vendored wrapper (linked as kits/h7000/prelink in the tree) around the pinned XnuPrelink c645d76 emit_prelink.py (copied unchanged as emit_prelink_orig.py, plus native_prelink.py) that only appends the 20G81 Libm math-table pool to MATH_LITERAL_POOLS. profile.toml [kernel.prelink] tool now names kits/h7000/prelink/emit_prelink.py, so the pinned submodule is not modified.",
   "The successful package run produced Mu-h7000.img, 201949184 bytes, sha256 62aafe8800e172e5e8b0a7ea99aec4d35590066868598a8a5903b9cbf3083e62: boot header v1, kernel field = gzip(SILICIUM_UEFI.fd, 3145920 bytes) followed by the 2852-byte h7000 DTB (model BBK S5 (h7000)), ramdisk field = payload.img (192 MiB). The firmware is built as DEBUG_CLANGPDB (RunPackageBuild selects debug), which keeps more serial output for the first boot.",
   "The vendored package/prelink scripts (emit_prelink.py, emit_prelink_orig.py, native_prelink.py) were saved without the UTF-8 BOM so the tree copies are identical to the upstream c645d76 files except for the wrapper addition; the package workflow was re-triggered by the documentation commit.",
+  "board.toml [payload] size_mib changed 192 -> 56 (payload files are kernel.macho 51.67 MiB + ADT + unixnu.toml; the 56 MiB FAT32 volume needs 512-byte clusters so the firmware Fat driver sees >65525 clusters) and [bootimg.image] now names the stock offsets; the next Mu-h7000.img is ~57 MiB instead of 197 MiB.",
 ]
 completion = [
   "Kernel, payload and boot image build reproducibly and contain every declared input.",
@@ -561,6 +564,7 @@ findings = [
   "unixnu.lock now pins xnu commit 1b191cb5 (xnu-8796.141.3) instead of the iPadOS 10063 commit that the copied profile named.",
   "The resolved source lock unixnu.lock now pins h7000-android-dt to bc6b56d9fce81303a30f24e057e1044d2288b749 (CHmojin/h7000-4.19-kernel, overlay/arch/arm64/boot/dts/vendor/qcom/eebbk); the previous whyred pin d85fa37d was a tree that does not describe this board.",
   "The source pins in unixnu.lock are unchanged (CHmojin/h7000-4.19-kernel bc6b56d9); the corrected board documentation records the same revision.",
+  "Hardware boot log 2026-12-19: first fastboot boot of Mu-h7000.img reported Sending OKAY/Booting OKAY, the device stayed in fastboot, and the following boot attempts refused any image (including the earlier 1.67 MiB UEFI build) with Failed to load/authenticate boot image: 00000050. A restart showed the installed old UEFI boot image and its Failed to Find an Operating System QR page; the new 197 MiB image was never actually booted.",
 ]
 completion = [
   "Every claimed milestone has a reproducible command, a matching revision and an accessible log.",

@@ -56,7 +56,10 @@ ENABLE_SECUREBOOT = "0"
 
 [payload]
 volume = "H7000ESP"
-size_mib = 192
+# 56 MiB keeps the whole boot image under the device's 64 MiB boot partition
+# (the stock A/B is header v1, 4096-byte pages; stock boot.img is 64 MiB).
+# The payload files are kernel.macho (51.7 MiB) + ADT + unixnu.toml.
+size_mib = 56
 loader = "firmware"
 title = "UniXNU"
 dram_size = "0x80000000"
@@ -77,6 +80,20 @@ unique_chip_id = "required"
 # plus SILICIUM_UEFI.fd and the DTB in the kernel field, payload.img in the
 # ramdisk field.
 dtb = "dts/h7000.dtb"
+# The unit's stock boot and recovery images carry header v1, page 4096, and
+# the offsets below (kernel 0x8000, ramdisk 0x1000000, tags 0x100); the stock
+# tags address is below the kernel, so the DTB the ABL writes for the appended
+# tree cannot land inside the ramdisk payload. The mkbootimg default
+# tags_offset 0x1e00000 would place it at 0x81e00000, inside a ramdisk loaded
+# at 0x81000000.
+[bootimg.image]
+base = 0
+kernel_offset = 0x00008000
+ramdisk_offset = 0x01000000
+tags_offset = 0x00000100
+pagesize = 4096
+header_version = 1
+
 # The splash reservation is already the value the vendor bootloader leaves for
 # the kernel: 0x9d400000 + 36 MiB.
 [[bootimg.dtb_node]]

@@ -20,6 +20,11 @@
 / {
     model = "BBK S5 (h7000)";
     compatible = "bbk,h7000", "qcom,sda660", "qcom,sdm660";
+    // The vendor ABL matches the appended device tree to this board with these
+    // two properties (the unit h7000.dtb carries the same values):
+    //   msm-id <324 0> = SDA660, board-id <8 0> = MTP.
+    qcom,msm-id = <324 0x0>;
+    qcom,board-id = <8 0x0>;
 
     // The unit reports a 4 GB configuration: the low bank 0x80000000 + 2 GiB
     // (the first boot describes only this range) and a high bank at

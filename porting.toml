@@ -60,6 +60,7 @@ findings = [
   "README.md, NOTES.md, HANDOFF.md, AGENTS.md and the source comments were rewritten to the H7000 (BBK S5) facts: SDM660/SDA660 msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, 512-byte userdata LBA window; no whyred/SDM636 values remain as board facts.",
   "The unit fastboot answers a 197 MiB boot image with Failed to load/authenticate boot image: 00000050 and the boot partition is 64 MiB (getvar partition-size:boot 0x4000000): board.toml [payload] size_mib is now 56 so the whole boot.img (kernel ~0.6 MiB + 56 MiB payload) fits under the boot partition, matching the SDM660 clover port.",
   "The stock boot/recovery images use header v1 with kernel_offset 0x8000, ramdisk_offset 0x1000000, tags_offset 0x100 and page 4096. The mkbootimg default tags_offset 0x1e00000 put the ABL DTB at 0x81e00000 inside the ramdisk at 0x81000000; board.toml [bootimg.image] now sets the stock offsets so the DTB lands at 0x80000100.",
+  "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
 ]
 completion = [
   "unixnu status resolves arch arm64, soc sdm660, OS ipados-16.6.1-20G81 and device h7000 with no missing source.",
@@ -154,6 +155,7 @@ findings = [
   "The vendor GICR allocation is 0x100000 bytes, which covers eight 128 KiB frames; a smaller range would fail the ArmCpu probe.",
   "drivers/H7000ArmCpu/native is the SDM660 ArmCpu override from clover, kept for comparison; the catalog ArmCpu 93a5030 remains the build input.",
   "The board documentation and staged sources were corrected to the unit's own hardware facts (qcom,msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, userdata 512-byte LBA 0x3800000..0x747bfde); the staged driver code is unchanged in function but its comments/tests now describe this board instead of whyred.",
+  "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
 ]
 completion = [
   "The boot CPU reaches arm_vm_init and the console.",
@@ -193,6 +195,7 @@ findings = [
   "The ADT generator accepts exactly one contiguous /memory range; the high 6 GB bank at 0x100000000 is omitted for the first boot.",
   "A 1 GiB owned window leaves the low firmware and bootloader allocations outside the XNU working set, as on clover.",
   "The board documentation and staged sources were corrected to the unit's own hardware facts (qcom,msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, userdata 512-byte LBA 0x3800000..0x747bfde); the staged driver code is unchanged in function but its comments/tests now describe this board instead of whyred.",
+  "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
 ]
 completion = [
   "DarwinBoot publishes the 1 GiB window and XNU completes pmap bootstrap.",
@@ -239,6 +242,7 @@ findings = [
   "The staged SDHCI/Block sources were renamed from the whyred spelling to H7000Sdhci/H7000Block (and their host test files) on 2026-12-19; the content is still the SDM660 clover/whyred adaptation and not a build input yet.",
   "package/prelink holds the vendored prelink wrapper for the iPadOS 16.6.1 20G81 kernelcache (Libm math-table inline pool); it is a packaging tool, not a driver, so this area records the change only because package/** is shared with it.",
   "The board documentation and staged sources were corrected to the unit's own hardware facts (qcom,msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, userdata 512-byte LBA 0x3800000..0x747bfde); the staged driver code is unchanged in function but its comments/tests now describe this board instead of whyred.",
+  "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
 ]
 completion = [
   "GPT parse and capacity read match the device; OS and SystemOS windows stay inside userdata.",
@@ -284,6 +288,7 @@ findings = [
   "The display host test was renamed to drivers/H7000Display/native/tests/h7000_display_host.cpp on 2026-12-19; the source content is unchanged.",
   "package/prelink holds the vendored prelink wrapper for the iPadOS 16.6.1 20G81 kernelcache (Libm math-table inline pool); it is a packaging tool, not a driver, so this area records the change only because package/** is shared with it.",
   "The board documentation and staged sources were corrected to the unit's own hardware facts (qcom,msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, userdata 512-byte LBA 0x3800000..0x747bfde); the staged driver code is unchanged in function but its comments/tests now describe this board instead of whyred.",
+  "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
 ]
 completion = [
   "A known frame appears at 1080x2160 with correct colors.",
@@ -330,6 +335,7 @@ findings = [
   "H7000Touch.c and the native input driver/tests were renamed to the H7000 spelling on 2026-12-19; the touch controller on this unit is FocalTech at 0x38 (dtb), not the Synaptics part the whyred files were written for, so the sources still need hardware constants.",
   "package/prelink holds the vendored prelink wrapper for the iPadOS 16.6.1 20G81 kernelcache (Libm math-table inline pool); it is a packaging tool, not a driver, so this area records the change only because package/** is shared with it.",
   "The board documentation and staged sources were corrected to the unit's own hardware facts (qcom,msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, userdata 512-byte LBA 0x3800000..0x747bfde); the staged driver code is unchanged in function but its comments/tests now describe this board instead of whyred.",
+  "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
 ]
 completion = [
   "Touches map to the 1080x2160 panel; simultaneous contacts keep stable IDs and release events arrive.",
@@ -368,6 +374,7 @@ findings = [
   "The staged GPU driver and host test were renamed to the H7000 spelling on 2026-12-19; the unit has Adreno 512, so the whyred-derived constants remain reference only.",
   "package/prelink holds the vendored prelink wrapper for the iPadOS 16.6.1 20G81 kernelcache (Libm math-table inline pool); it is a packaging tool, not a driver, so this area records the change only because package/** is shared with it.",
   "The board documentation and staged sources were corrected to the unit's own hardware facts (qcom,msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, userdata 512-byte LBA 0x3800000..0x747bfde); the staged driver code is unchanged in function but its comments/tests now describe this board instead of whyred.",
+  "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
 ]
 completion = [
   "A known image renders through a GPU submission and is presented by the selected Metal client.",
@@ -403,6 +410,7 @@ findings = [
   "No UniXNU WCN3990 component is selected for this board; the vendor DT only documents the Bluetooth side.",
   "package/prelink holds the vendored prelink wrapper for the iPadOS 16.6.1 20G81 kernelcache (Libm math-table inline pool); it is a packaging tool, not a driver, so this area records the change only because package/** is shared with it.",
   "The package/prelink vendored emitter files had their UTF-8 BOM stripped (the JSON/XML reader in the tree is unaffected); no network code changed.",
+  "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
 ]
 completion = [
   "Scanning, association, address configuration and sustained traffic pass.",
@@ -435,6 +443,7 @@ findings = [
   "The staged DSP driver was renamed to the H7000 spelling on 2026-12-19; the content is unchanged.",
   "package/prelink holds the vendored prelink wrapper for the iPadOS 16.6.1 20G81 kernelcache (Libm math-table inline pool); it is a packaging tool, not a driver, so this area records the change only because package/** is shared with it.",
   "The board documentation and staged sources were corrected to the unit's own hardware facts (qcom,msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, userdata 512-byte LBA 0x3800000..0x747bfde); the staged driver code is unchanged in function but its comments/tests now describe this board instead of whyred.",
+  "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
 ]
 completion = [
   "A declared route carries playback or capture and handles start/stop.",
@@ -470,6 +479,7 @@ findings = [
   "The staged power driver was renamed to the H7000 spelling on 2026-12-19; the PM660+PM660L rails still need checking against the unit dtb. drivers/H7000PMGR/native/H7000PMGR.cpp is also owned by this area (the power-manager driver).",
   "package/prelink holds the vendored prelink wrapper for the iPadOS 16.6.1 20G81 kernelcache (Libm math-table inline pool); it is a packaging tool, not a driver, so this area records the change only because package/** is shared with it.",
   "The board documentation and staged sources were corrected to the unit's own hardware facts (qcom,msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, userdata 512-byte LBA 0x3800000..0x747bfde); the staged driver code is unchanged in function but its comments/tests now describe this board instead of whyred.",
+  "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
 ]
 completion = [
   "Battery readings and declared rails match the device; sleep/resume restores dependent peripherals.",

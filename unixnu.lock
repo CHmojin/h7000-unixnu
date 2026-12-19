@@ -22,7 +22,7 @@ commit = "a00a4cc36da2110578bcf3b8eeeeb93dcc7f4e11"
 commit = "c0e60fb5ecfc54cf379c261d3f9572cc22ded891"
 
 [source."h7000-android-dt"]
-commit = "d85fa37dba33a7ad7a4f5435930cae06df18f7db"
+commit = "bc6b56d9fce81303a30f24e057e1044d2288b749"
 
 [source."xnu"]
 commit = "1b191cb58250d0705d8a51287127505aa4bc0789"

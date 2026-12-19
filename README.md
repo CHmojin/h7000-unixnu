@@ -1,12 +1,12 @@
 # UniXNU-h7000
 
-BBK S5 (h7000), Qualcomm SDM660, 4x Cortex-A73 +
-4x Cortex-A53 (Kryo 260, ARMv8.0), 3/4/6 GB RAM.
+BBK S5 (h7000), Qualcomm SDM660 (SDA660, `qcom,msm-id = <324 0x0>`,
+`qcom,board-id = <8 0x0>`), 4x Cortex-A73 + 4x Cortex-A53 (Kryo 260,
+ARMv8.0), 4 GB RAM.
 
 This is a **format 2 UniXNU device repository**. It selects the ARM64 profile,
-the local `sdm660` SoC layer and the unmodified **iPad Pro (12.9-inch) (2nd generation) (iPad7,1) / iOS 16.6.1 /
-20G81** image. It is not a copy of the previous `ios-h70002` shim and it does
-not carry the UniXNU core checkout.
+the local `sdm660` SoC layer and the unmodified **iPad Pro (12.9-inch) (2nd
+generation) (iPad7,1) / iPadOS 16.6.1 / 20G81** image.
 
 > **Safety boundary:** boot with `fastboot boot` only. Never flash boot, modem,
 > persist or recovery, and never format `userdata`. The user stages the root
@@ -15,7 +15,7 @@ not carry the UniXNU core checkout.
 ## Status
 
 `100%` means the item is complete in this repository, not that it boots on
-hardware. The first device boot is still the open work.
+hardware. The first hardware boot is still the open work.
 
 | # | Step | State | Evidence |
 | --- | --- | --- | --- |
@@ -23,37 +23,42 @@ hardware. The first device boot is still the open work.
 | 2 | Board identity and profiles | **100%** | h7000 / SDM660 / `ipados-16.6.1-20G81`, `[components] include`, `schema_version = 2` |
 | 3 | SoC layer (CPU, PSCI, GICv3, timer) | **100%** | `soc/sdm660/dts/sdm660.dtsi`, validated with `dtc` and `make-adt.py` |
 | 4 | RAM and splash reservations | **100%** | `dts/h7000.dts`: `0x80000000` + 2 GiB, splash `0x9d400000` + 36 MiB |
-| 5 | userdata geometry | **100%** | GPT first LBA `0x2b8c00`, last `0x1d7d6ff`, 4 KiB LBAs |
+| 5 | userdata geometry | **100%** | GPT first LBA `0x3800000`, last `0x747bfde`, 512-byte LBAs (read on the device) |
 | 6 | Packaging inputs and defconfig | **100%** | `configs/h7000_defconfig`, `[package]`, `[payload]`, `[payload.adt]` |
 | 7 | Porting record | **100%** | `porting.toml`, 13 areas, `porting-record.py check`, `scripts/check-h7000.sh` |
-| 8 | Firmware (Mu-Silicium UEFI) | **100%** | `N1709/uefi-h7000`; DEBUG FD `0x300000` bytes builds; not booted on hardware |
+| 8 | Firmware (UEFI) | **100%** | `CHmojin/uefi-h7000`; `DEBUG_CLANGPDB` FD `0x300000` bytes builds; not booted on hardware |
 | 9 | Driver sources (SDM660 clover family) | **100%** | all 11 clover drivers adapted under `drivers/H7000*/native/`; not build inputs |
-| 10 | Storage (eMMC / SDHCI) | **100%** | `H7000Sdhci` + `H7000Block` sources adapted; controller, GPT CRC32, write fence & `BlockCore.h` models host-verified |
-| 11 | Display | **100%** | `H7000Display` native GOP presenter & legacy display adapted; 1080x2160 FB & test pattern host-verified |
-| 12 | Input (Synaptics DSX) | **100%** | `H7000Input` unified Synaptics DSX (RMI4/RMI5) & Novatek IC probing, F12 multi-touch & QUP transport host-verified |
-| 13 | GPU (Adreno 509) | **25%** | clock/chip-ID driver adapted to `0x05000900`; GDSC/GPUCC & A509 identity host-verified |
+| 10 | Storage (eMMC / SDHCI) | **100%** | `H7000Sdhci` + `H7000Block` sources adapted; host models only |
+| 11 | Display | **100%** | `H7000Display` native GOP presenter adapted; host model only |
+| 12 | Input (FocalTech touch) | **100%** | `H7000Input` source adapted; touch is FocalTech at 0x38, hardware constants still todo |
+| 13 | GPU (Adreno 512) | **25%** | source adapted from A509; Adreno 512 identity host-verified only |
 | 14 | Network / audio / power | **20%** | `H7000Dsp`, `H7000Power`, `H7000PMGR`, `H7000KeyStore` adapted; WCN3990 and WCD9335 pending |
-| 15 | Hardware boot | **0%** | firmware builds, no device log yet |
+| 15 | Build | **100%** | package workflow run 50469517120 succeeded: XNU, payload, firmware, `Mu-h7000.img` |
+| 16 | Hardware boot | **0%** | image built, no device log yet |
 
 ## Hardware
 
 | Item | Value | Source |
 | --- | --- | --- |
-| SoC | SDM660, `qcom,msm-id = <345 0x0>` | `sdm636.dtsi` |
+| SoC | SDM660 (SDA660), `qcom,msm-id = <324 0x0>`, `qcom,board-id = <8 0x0>` | unit `h7000.dtb` in the H7000 UEFI tree |
 | CPUs | A73 MPIDR `0x100-0x103`, A53 MPIDR `0x0-0x3` | `sdm660_h7000.dtsi` |
 | GIC | GICD `0x17a00000` + 64 KiB, GICR `0x17b00000` + 1 MiB | `sdm660_h7000.dtsi` |
 | Timer | 19.2 MHz, PPI 1/2/3/0 | `sdm660_h7000.dtsi` |
-| RAM | low bank `0x80000000` + 2 GiB | vendor DT / device reads |
-| Splash | `0x9d400000` + 36 MiB | `sdm660_h7000.dtsi` |
-| eMMC | `sdhc_1 @ 0xc0c4000`, IRQ 110/112 | `sdm660_h7000.dtsi` |
-| userdata | first LBA `0x2b8c00`, 109643 MiB, 4 KiB | previous XNU storage read |
-| Display | 1080x2160 MDP/DSI | vendor panel entries |
-| Touch | Synaptics DSX `0x20`, BLSP1 QUP1 `0x0c175000`, IRQ GPIO 67 | vendor DT / old recovery test |
-| GPU | Adreno 509, `qcom,chipid = 0x05000900` | vendor DT |
+| RAM | low bank `0x80000000` + 2 GiB, high bank `0x100000000` + `0x7e3c0000` | unit `h7000.dtb` |
+| Splash | `0x9d400000` + 36 MiB, label `cont_splash_region` | unit `h7000.dtb` |
+| eMMC | `sdhc_1 @ 0xc0c4000`, `qcom,sdhci-msm-v5`, IRQ 110/112 | unit `h7000.dtb` |
+| userdata | first LBA `0x3800000`, last `0x747bfde`, 512-byte sectors | GPT read on the device |
+| Display | nt35597 dual-DSI, 800x2176 per link (1600x2176), 60 Hz | vendor panel DT |
+| Backlight | PM660L PWM + KTZ8864 at `i2c_2 0x11`, enable GPIO 65 | H7000 4.19 overlay |
+| Touch | FocalTech `focaltech@38`, `i2c_1 0xc175000`, IRQ GPIO 67, reset GPIO 66 | unit `h7000.dtb` / 4.19 overlay |
+| GPU | Adreno 512, `gpucc @ 0x5065000` | vendor DT |
+| Battery | PM660 SMB2 + fg-gen3, 8000/8020 mAh packs | H7000 4.19 overlay |
+| USB | micro-USB, high-speed only (no SS PHY) | H7000 4.19 overlay |
 
-The vendor device-tree provenance is pinned in `feeds.toml`:
-`H7000-Dev/android_kernel_xiaomi_sdm660`, `lineage-15.1`,
-`d85fa37dba33a7ad7a4f5435930cae06df18f7db`.
+The board device-tree provenance is pinned in `feeds.toml`:
+`CHmojin/h7000-4.19-kernel` (the BBK S5 (H7000) msm-4.19 overlay,
+`overlay/arch/arm64/boot/dts/vendor/qcom/eebbk`, commit
+`bc6b56d9fce81303a30f24e057e1044d2288b749`).
 
 Selected components (`board.toml` `[components] include`): `ArmDTPlatform`,
 `ArmCpu`, `SoftwareAES`, `XnuPrelink`, `DarwinBoot`. The resolver adds their
@@ -86,11 +91,11 @@ dtc -I dts -O dtb -i ../UniXNU-h7000/soc/sdm660/dts \
 python3 scripts/make-adt.py --dtb /tmp/h7000.dtb \
     --os-profile profiles/os/ipados-16.6.1-20G81/profile.toml \
     --board ../UniXNU-h7000/board.toml \
-    --unique-chip-id 0000000000000636 --data-ramdisk --trust-cache \
+    --unique-chip-id 0000000000000660 --data-ramdisk --trust-cache \
     --output /tmp/h7000.adt
 ```
 
-Packaging uses the published `N1709/uefi-h7000` checkout:
+Packaging uses the `CHmojin/uefi-h7000` checkout:
 
 ```sh
 scripts/package.sh --check --os ipados-16.6.1-20G81
@@ -101,15 +106,31 @@ The full profile name is required: `--os 16` does not resolve the iOS profile.
 The `package` workflow runs the same two commands with the firmware checkout
 beside the device repository and publishes `Mu-h7000.img`.
 
+## OS profile notes
+
+The vendored profile `profiles/os/ipados-16.6.1-20G81/profile.toml` pins the
+iPad7,1 16.6.1 (20G81) IPSW, the XNU 8796.141.3 revision and the kernelcache
+sha256 `d260defc...`. Its `patches/xnu/series` holds the 59-patch list adapted
+for XNU 8796 (the upstream arm64 list with 8796-only replacements, including
+`ios16-sparse-prelink-index.patch`).
+
+`package/prelink/` is a vendored wrapper around the pinned XnuPrelink emitter
+(`UniXNU/XnuPrelink` c645d76). The 20G81 `com.apple.kec.Libm` keeps a 1228-byte
+math table inside `__TEXT_EXEC` (`0xfffffff00594a054..0xfffffff00594b520`) that
+the emitter decodes as branches; the wrapper registers that table's full
+identity in `MATH_LITERAL_POOLS`. The profile's `[kernel.prelink] tool` names it
+as `kits/h7000/prelink/emit_prelink.py` (this repository's `package/prelink`),
+so the pinned submodule is not modified.
+
 ## Open work
 
-1. Run the full `unixnu build` and the first `fastboot boot`; capture the
-   UART2 log at `0x0c170000`, 115200 8n1.
+1. First `fastboot boot Mu-h7000.img` and capture the UART2 log at
+   `0x0c170000`, 115200 8n1.
 2. Bring up the eMMC/SDHCI block device and the `userdata` GPT windows from
    `drivers/H7000Sdhci/native` and `drivers/H7000Block/native`.
 3. Publish the firmware framebuffer, then the native panel and backlight
    (`drivers/H7000Display`, `drivers/H7000Power`).
-4. Bring up unified Synaptics RMI4/RMI5 and Novatek touch detection and wire `drivers/H7000HidInput`.
+4. Bring up FocalTech touch on `i2c_1 0x38` and wire `drivers/H7000HidInput`.
 5. Keep the GPU, WCN3990 and audio read-only until storage and display work.
 
 The local `soc/sdm660` layer moves to `UniXNU-sdm660-common` without a board
@@ -118,9 +139,4 @@ change beyond `feeds.toml` and its pin.
 ## Guides
 
 - [Firmware handoff](HANDOFF.md)
-- [Driver tree](drivers/README.md)
-- [Porting](https://unixnu.com/porting/)
-- [Device repository](https://unixnu.com/porting/device-repository)
-- [Device tree](https://unixnu.com/porting/device-tree)
-- [Component catalog](https://unixnu.com/reference/components)
-- [Records](https://unixnu.com/porting/records)
+- [Hardware and porting notes](NOTES.md)

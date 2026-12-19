@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-2-Clause-Patent
 // Host model for drivers/H7000Display: GOP presenter wire ABI,
-// continuous splash memory layout, 1080x2160 test-pattern generation,
+// continuous splash memory layout, 1600x2176 test-pattern generation,
 // and NativeLegacyDisplay state verification.
 
 #include <assert.h>

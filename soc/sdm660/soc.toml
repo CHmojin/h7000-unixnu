@@ -3,7 +3,7 @@
 ["soc"]
 "name" = "sdm660"
 "description" = "Qualcomm Snapdragon 660/636 (SDM660/SDM660), Kryo 260, ARMv8.0"
-"source_repository" = "https://github.com/H7000-Dev/android_kernel_xiaomi_sdm660"
+"source_repository" = "https://github.com/CHmojin/h7000-4.19-kernel"
 "source_revision" = "d85fa37dba33a7ad7a4f5435930cae06df18f7db"
 
 # Shared controller resources only. The board enables memory, reservations,

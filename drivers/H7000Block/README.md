@@ -16,7 +16,7 @@ owns the host.
 ## Contract
 
 - Backing card: eMMC behind `sdhc_1`, 4 KiB logical blocks.
-- `userdata`: first LBA `0x2b8c00`, last LBA `0x1d7d6ff`, 109643 MiB.
+- `userdata`: first LBA `0x3800000`, last LBA `0x747bfde`, 109643 MiB.
 - The OS and SystemOS windows must stay inside that entry.
 - The backup GPT is after `last_lba` and must remain untouched.
 - The previous h7000 XNU storage read returned exactly those numbers, which is

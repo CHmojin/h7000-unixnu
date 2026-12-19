@@ -1,7 +1,7 @@
 # Firmware handoff: h7000 UEFI port
 
 Status: **shipped as a build**. The firmware lives at
-[N1709/uefi-h7000](https://github.com/N1709/uefi-h7000); the DEBUG FD is
+[CHmojin/uefi-h7000](https://github.com/CHmojin/uefi-h7000); the DEBUG FD is
 `0x300000` bytes and `unixnu build` packs it into one `boot.img`. Hardware boot
 is still unverified. The rest of this file keeps the values and the reasoning,
 so later changes can be checked against the original plan.

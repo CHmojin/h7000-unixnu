@@ -9,7 +9,7 @@ not a build input yet.
 ## Role
 
 Bridge the board touch driver's reports to `IOHIDFamily`, so userland sees a
-normal touchscreen. The Synaptics/Novatek probe itself lives in
+normal touchscreen. The FocalTech FTS/Novatek probe itself lives in
 `../H7000Input` and `../H7000Touch`.
 
 ## First milestone

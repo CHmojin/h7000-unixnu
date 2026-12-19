@@ -3,10 +3,10 @@
 // Minimal Qualcomm SDM660/SDM660 hardware description for UniXNU.
 //
 // Values are taken from the h7000 vendor device tree
-// (H7000-Dev/android_kernel_xiaomi_sdm660, lineage-15.1,
+// (CHmojin/h7000-4.19-kernel, lineage-15.1,
 // d85fa37dba33a7ad7a4f5435930cae06df18f7db):
-//   sdm660_h7000.dtsi   CPU topology, GIC, generic timer, sdhc_1, UART
-//   sdm636.dtsi          qcom,msm-id = <345 0x0>
+//   sda660-mtp-H7000-overlay.dtsi  CPU topology, GIC, generic timer, sdhc_1, UART
+//   sda660-mtp-H7000-overlay.dtsi  qcom,msm-id = <324 0x0>
 //
 // This file owns resources shared by SDM660/SDM660 boards. The board DTS owns
 // RAM, reserved memory, enabled peripherals and product identity.

@@ -10,7 +10,7 @@
 #   modem / mba / mdt image             -> modem firmware, not used by the first boot
 #   adsp / adspr.jsn / adspua.jsn       -> ADSP firmware, audio (later)
 #   wcn3990 / WCNSS firmware            -> WCN3990 Wi-Fi/Bluetooth (later)
-#   a509_zap / a530_pfp / a530_pm4      -> Adreno 509 microcode (later)
+#   a509_zap / a530_pfp / a530_pm4      -> Adreno 512 microcode (later)
 #   synaptics DSX firmware              -> touch controller (later)
 #
 # Consumers must be selected components or board package code before an entry

@@ -14,7 +14,7 @@ Planned board code, in bring-up order:
 1. eMMC/SDHCI block device and the `userdata` GPT windows.
 2. Firmware framebuffer presentation, then the native MDP/DSI panel and WLED
    backlight.
-3. Synaptics DSX touch input on BLSP1 QUP1.
+3. FocalTech FTS DSX touch input on BLSP1 QUP1.
 4. PM660/PM660L rails needed by eMMC, display and touch.
 
 Reusable drivers belong in component repositories. Add a `Kit.toml` and archive

@@ -46,7 +46,7 @@ device repository: change `board.toml`, never that script.
 
 ## Current boundary
 
-`[firmware]` points at the published `N1709/uefi-h7000` tree, which builds a
+`[firmware]` points at the published `CHmojin/uefi-h7000` tree, which builds a
 `0x300000`-byte FD; `scripts/package.sh` can finish and leaves one `boot.img`.
 The firmware has not run on the phone yet. `drivers/` holds the earlier h7000
 XNU sources (`H7000Sdhci.c`, `H7000Touch.c`) and `drivers/H7000*/native/`

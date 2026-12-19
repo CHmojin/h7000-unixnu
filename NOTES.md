@@ -8,9 +8,9 @@ are facts from the unit's own device tree / GPT dumps, not build results.
 - Device: BBK S5 (EEBBK), codename `h7000`, Qualcomm SDA660 (SDM660, msm-id 324).
 - Board id from the unit's dtb: `qcom,msm-id = <324 0x0>`, `qcom,board-id = <8 0x0>`.
 - Model string in the unit's dtb: `Qualcomm Technologies, Inc. SDA 660 PM660 + PM660L MTP`.
-- Vendor source: `H7000-Dev/android_kernel_xiaomi_sdm660` (mirror of the
-  sync660 tree) pinned in `feeds.toml`; the live board facts come from the unit's
-  own dumps instead (see below).
+- Vendor source: `CHmojin/h7000-4.19-kernel` (the BBK S5 (H7000) msm-4.19 overlay)
+  pinned in `feeds.toml`; the live board facts come from the unit's own dumps
+  instead (see below).
 - Target OS: iPad7,1 (iPad Pro 12.9-inch 2nd gen) / iPadOS 16.6.1 / 20G81, 4 KiB pages, arm64.
 
 ## Hardware facts read from the unit (2026-12-19)
@@ -37,10 +37,11 @@ are facts from the unit's own device tree / GPT dumps, not build results.
 | logfs / logdump / persist | 8 MiB / 64 MiB / 32 MiB |
 | GPU | Adreno 512 (SDM660); `qcom,gpu-sdm660` / `qcom,gpucc-sdm660` at `0x5065000` |
 
-## Notes vs the whyred reference
+## Notes vs the whyred reference (SDM636)
 
-- `whyred` is SDM636 (`msm-id 345`), 1080x2160, Synaptics touch, userdata at
-  4 KiB LBA `0x2b8c00..0x1d7d6ff`. **None of those values apply to h7000.**
+- The whyred reference (N1709/UniXNU-whyred) is SDM636 (`msm-id 345`), 1080x2160,
+  Synaptics touch, userdata at 4 KiB LBA `0x2b8c00..0x1d7d6ff`. **None of those
+  values apply to h7000.**
 - h7000 uses 512-byte logical blocks (GPT `lba_bytes = 512`).
 - h7000 panel is 1600x2176, not 1080x2160.
 - h7000 touch is FocalTech at `0x38`, not Synaptics at `0x20`.
@@ -48,7 +49,7 @@ are facts from the unit's own device tree / GPT dumps, not build results.
 ## Memory / firmware map
 
 - UEFI firmware FD: `0x9FC00000 + 0x300000` (same window layout family as
-  SDM660 lavender/whyred: FV region `0x9F800000`, ABOOT FV `0x9FA00000`, FD
+  SDM660 lavender/whyred family: FV region `0x9F800000`, ABOOT FV `0x9FA00000`, FD
   `0x9FC00000`). The splash reservation ends at `0x9F800000`.
 - UEFI stack `0x9FF90000 + 0x40000`.
 
@@ -105,10 +106,20 @@ series (`profiles/os/ipados-16.6.1-20G81/patches/xnu/series`) names the
 The package workflow runs `CCACHE=device/scripts/compile-records.py` so the
 per-object `.o.json` records exist for the archive builders.
 
+## Build result (2026-12-19)
+
+The package workflow run 50469517120 succeeded on commit ec54055b:
+
+- XNU 8796.141.3 kernel link, the 59-patch series and the prelink with the
+  vendored `package/prelink` wrapper all completed.
+- `Mu-h7000.img` 201949184 bytes, sha256
+  `62aafe8800e172e5e8b0a7ea99aec4d35590066868598a8a5903b9cbf3083e62`.
+- Kernel field: gzip(SILICIUM_UEFI.fd, 3145920 bytes) + 2852-byte h7000 DTB;
+  ramdisk field: 192 MiB payload.img.
+- Firmware builds as `DEBUG_CLANGPDB`, which keeps more serial output.
+
 ## Next
 
-1. Push the firmware package (`CHmojin/uefi-h7000`) and the device repo
-   (`CHmojin/h7000-unixnu`); run the `package` workflow.
-2. `fastboot boot Mu-h7000.img` and capture UART2 at 0x0C170000.
-3. Confirm the UniXNU menu, payload discovery and the framebuffer handoff.
-4. Bring up SDHCI eMMC enumeration (read-only), then touch (FocalTech).
+1. `fastboot boot Mu-h7000.img` and capture UART2 at 0x0C170000.
+2. Confirm the UniXNU menu, payload discovery and the framebuffer handoff.
+3. Bring up SDHCI eMMC enumeration (read-only), then touch (FocalTech).

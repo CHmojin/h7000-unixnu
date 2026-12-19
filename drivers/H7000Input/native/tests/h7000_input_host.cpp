@@ -816,7 +816,7 @@ static void check_h7000_touch_variants(void)
     input_dsx_extract_product_id(f01_query, sizeof(f01_query), prod);
     CHECK(strcmp(prod, "TD4310_001") == 0, "product id extracted as TD4310_001");
 
-    /* Touch coordinate scaling & clamping for 1080x2160 panel */
+    /* Touch coordinate scaling & clamping for 1600x2176 panel */
     uint32_t px = 0, py = 0;
     CHECK(input_dsx_touch_map_coords(2048, 2048, 4096, 4096, &px, &py), "touch coord mapping succeeds");
     CHECK_EQ(px, 540u, "midpoint X maps to 540 for 1080 panel");

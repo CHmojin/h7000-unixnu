@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Construct an experimental native prelink candidate; no runtime qualification."""
 import argparse
 import base64

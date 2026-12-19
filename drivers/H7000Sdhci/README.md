@@ -7,7 +7,7 @@ State: **adapted source**. Two implementations are staged here:
 - `native/H7000Sdhci.cpp` — the native UniXNU driver ported from
   `qine233/UniXNU-clover` (commit `4c5652e`, BSD-2-Clause-Patent,
   `native/LICENSE`), with the class, symbols and boot arguments renamed to
-  h7000 and the `userdata` window set to `0x2b8c00..0x1d7d6ff`.
+  h7000 and the `userdata` window set to `0x3800000..0x747bfde`.
 
 Neither is a build input yet (see `../README.md`).
 
@@ -21,7 +21,7 @@ Neither is a build input yet (see `../README.md`).
 - Standard SDHCI registers sit at `+0x900`; the Qualcomm legacy MCI block is at
   `+0x000`.
 - Card-side geometry used by the port: `userdata` starts at 4 KiB LBA
-  `0x2b8c00` and ends at `0x1d7d6ff` (109643 MiB); the backup GPT follows the
+  `0x3800000` and ends at `0x747bfde` (109643 MiB); the backup GPT follows the
   entry.
 - Vendor SDHCI sources are pinned in `refs/h7000-android/sdhci.h`, `sdhci.c`
   and `sdhci-msm.c`.

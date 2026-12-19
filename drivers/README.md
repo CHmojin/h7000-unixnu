@@ -18,13 +18,13 @@ Every driver from the SDM660 `qine233/UniXNU-clover` tree is present here.
 | `H7000Sdhci` | eMMC host at `0xc0c4000` | `CloverSdhci` | XNU source + native `native/H7000Sdhci.cpp` |
 | `H7000Block` | `IOBlockStorageDevice` and GPT windows | `CloverBlock` | native `native/H7000Block.cpp` |
 | `H7000Display` | GOP handoff, then MDP/DSI panel | `NativeMobileDisplay` | native `native/` |
-| `H7000Touch` | Synaptics DSX on BLSP1 QUP1 | — | XNU source `H7000Touch.c` |
+| `H7000Touch` | FocalTech FTS DSX on BLSP1 QUP1 | — | XNU source `H7000Touch.c` |
 | `H7000Input` | native touch transport and probe | `CloverInput` | native `native/H7000Input.cpp` |
 | `H7000HidInput` | HID device bridge | `NativeHidInput` | native `native/NativeHidInput.cpp` |
 | `H7000Power` | PM660/PM660L rails | `CloverPower` | native `native/H7000Power.cpp` |
 | `H7000PMGR` | `ApplePMGR` nub and clock/reset scheduling | `CloverPMGR` | native `native/H7000PMGR.cpp` |
 | `H7000Dsp` | ADSP over GLINK/SMEM | `CloverDsp` | native `native/H7000Dsp.cpp` |
-| `H7000Gpu` | Adreno 509 clock and chip ID | `CloverGpu` | native `native/H7000Gpu.cpp` |
+| `H7000Gpu` | Adreno 512 clock and chip ID | `CloverGpu` | native `native/H7000Gpu.cpp` |
 | `H7000KeyStore` | key-store event bridge | `NativeKeyStoreEvents` | native `native/NativeKeyStoreEvents.cpp` |
 | `H7000ArmCpu` | SDM660 CPU/GIC/timer override | `ArmCpu` | reference `native/ArmCpu.cpp` (catalog `ArmCpu` is the build input) |
 

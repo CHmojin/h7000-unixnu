@@ -291,11 +291,11 @@ static uint32_t gReadBlock[128];
 static uint32_t gExtCsd[128];
 static const uint32_t kLogfsFirstLba = 12320768u;
 static const uint32_t kLogfsLastLba = 12337151u;   // sysfs: start 12320768, 16384 sectors
-// The userdata entry on h7000: 4 KiB LBA 0x2b8c00 through 0x1d7d6ff (109643 MiB), with the
+// The userdata entry on h7000: 512-byte LBA 0x3800000 through 0x747bfde (from the unit GPT, 2026-12-19), with the
 // backup GPT after it. The user stages the iPadOS root image inside this window; the driver only
 // publishes the extent and never writes outside it.
-static const uint32_t kUserDataFirstLba = 0x2b8c00u;
-static const uint32_t kUserDataLastLba = 0x1d7d6ffu;
+static const uint32_t kUserDataFirstLba = 0x3800000u;
+static const uint32_t kUserDataLastLba = 0x747bfdeu;
 // Round185: the log window is a different partition from the root window. Everything this driver
 // writes for the host to read -- the panic report slots, the verdict ring, the kernel tee ring and
 // the write gate's sample run -- sat at the start of logfs, which since round127 is the partition

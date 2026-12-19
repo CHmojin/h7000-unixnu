@@ -132,14 +132,14 @@ clang++ -Wall -Wextra -Werror -std=c++17 -I"$DEVICE/drivers/H7000Display/native"
 "$OUT/h7000_display_test" >/dev/null || fail "run h7000_display_test"
 pass "display host model (H7000Display)"
 
-# 9. Host input logic check (H7000Input: Synaptics RMI4 + Novatek).
+# 9. Host input logic check (H7000Input: FocalTech FTS RMI4 + Novatek).
 clang++ -Wall -Wextra -Werror -std=c++17 -I"$DEVICE/drivers/H7000Input/native" \
     -o "$OUT/h7000_input_test" "$DEVICE/drivers/H7000Input/native/tests/h7000_input_host.cpp" \
     || fail "compile h7000_input_test"
 "$OUT/h7000_input_test" >/dev/null || fail "run h7000_input_test"
 pass "input host model (H7000Input)"
 
-# 10. Host GPU logic check (H7000Gpu: Adreno 509 clock / chip ID model).
+# 10. Host GPU logic check (H7000Gpu: Adreno 512 clock / chip ID model).
 clang++ -Wall -Wextra -Werror -std=c++17 -I"$DEVICE/drivers/H7000Gpu/native" \
     -o "$OUT/h7000_gpu_test" "$DEVICE/drivers/H7000Gpu/native/tests/h7000_gpu_host.cpp" \
     || fail "compile h7000_gpu_test"

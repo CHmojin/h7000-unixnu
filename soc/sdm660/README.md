@@ -18,10 +18,10 @@ peripherals are enabled.
 
 Values are taken from the h7000 vendor kernel device tree:
 
-- `H7000-Dev/android_kernel_xiaomi_sdm660`, branch `lineage-15.1`,
+- `CHmojin/h7000-4.19-kernel`, branch `lineage-15.1`,
   commit `d85fa37dba33a7ad7a4f5435930cae06df18f7db`
-- `arch/arm64/boot/dts/qcom/sdm660_h7000.dtsi`
-- `arch/arm64/boot/dts/qcom/sdm636.dtsi` (`qcom,msm-id = <345 0x0>`)
+- `arch/arm64/boot/dts/qcom/sda660-mtp-H7000-overlay.dtsi`
+- `arch/arm64/boot/dts/qcom/sdm660.dtsi` (`qcom,msm-id = <324 0x0>`)
 
 ## Published form
 

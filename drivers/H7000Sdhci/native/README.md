@@ -164,5 +164,5 @@ Against the five testing rows of `docs/drivers/xnu-drivers.md:230-239`: compile 
 kernel boot is the on-board loop every flash of this driver is, hardware is the loop too, and host
 logic is modeled and validated by `tests/h7000_sdhci_host.cpp` (run by `scripts/check-h7000.sh`).
 It models the controller handshake, inhibit waits, bootloader handover invariants, UEFI 2.8 GPT
-parsing with IEEE 802.3 CRC32, strict userdata write boundary clamping (0x2b8c00..0x1d7d6ff), and
+parsing with IEEE 802.3 CRC32, strict userdata write boundary clamping (0x3800000..0x747bfde), and
 the `kTeeProbeClasses` probe budgeting.

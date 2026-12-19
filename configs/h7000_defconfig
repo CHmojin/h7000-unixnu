@@ -22,7 +22,7 @@ CONFIG_XNU_NATIVE_CS_HASH_CACHE=y
 CONFIG_XNU_CRYPTO_BOOTSTRAP="prelinked"
 
 # h7000 boots from eMMC (sdhc_1 at 0xc0c4000), not UFS. The SoC ships an
-# Adreno 509, which no native driver supports. The vendor MDP/DSI stack is not
+# Adreno 512, which no native driver supports. The vendor MDP/DSI stack is not
 # driven by XNU yet. The first milestone uses the firmware framebuffer only.
 CONFIG_XNU_NATIVE_UFS=n
 CONFIG_XNU_NATIVE_ADRENO=n

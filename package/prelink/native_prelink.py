@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Plan ordinary ARM64 prelink pointer rebinding; never changes input images."""
 import argparse
 import base64

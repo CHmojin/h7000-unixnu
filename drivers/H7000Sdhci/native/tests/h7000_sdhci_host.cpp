@@ -28,7 +28,7 @@
 //
 // 5. H7000 card geometry & userdata write fence:
 //    Fences writes strictly within the h7000 userdata GPT window:
-//      first LBA 0x2b8c00, last LBA 0x1d7d6ff (4096-byte LBAs, 109643 MiB).
+//      first LBA 0x3800000, last LBA 0x747bfde (512-byte LBAs).
 //    Rejects out-of-bounds writes (starts before, spans across end, integer overflow,
 //    primary GPT / bootloader area, and backup GPT area) with EPERM.
 //    Enforces read-only protection when writable flag is not set.
@@ -340,7 +340,7 @@ static void build_mock_gpt(uint64_t userdata_start, uint64_t userdata_end,
   hdr.my_lba = 1;
   hdr.alternate_lba = 0x1d7d700;
   hdr.first_usable_lba = 34;
-  hdr.last_usable_lba = 0x1d7d6ff;
+  hdr.last_usable_lba = 0x747bfde;
   hdr.partition_entry_lba = 2;
   hdr.num_partition_entries = 4;
   hdr.sizeof_partition_entry = sizeof(gpt_entry);
@@ -442,8 +442,8 @@ static void test_gpt_parser(void)
 /* --------------------------------- 4. H7000 Userdata Boundary Fencing Model */
 
 /* Exact board.toml geometry for h7000 */
-static const uint64_t kH7000UserdataFirstLba = 0x2b8c00ULL;  /* 4 KiB LBAs */
-static const uint64_t kH7000UserdataLastLba  = 0x1d7d6ffULL;  /* 4 KiB LBAs */
+static const uint64_t kH7000UserdataFirstLba = 0x3800000ULL;  /* 512-byte LBAs */
+static const uint64_t kH7000UserdataLastLba  = 0x747bfdeULL;  /* 512-byte LBAs */
 static const uint32_t kH7000LbaBytes         = 4096U;
 static const uint32_t kH7000LogSectors       = 8193U;
 

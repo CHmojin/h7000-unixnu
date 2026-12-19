@@ -4382,7 +4382,7 @@ santoni_log_append(const char *c, int size)
  *
  * 0177: map it the way the console does. ml_io_map_wcomb() allocates from
  * io_submap, which is only 8 MiB (IO_MAP_SIZE, osfmk/arm/io_map.c) and has
- * no room for a 1080x2160x32 framebuffer: the 0176 boot panicked before the
+ * no room for a 1600x2176x32 framebuffer: the 0176 boot panicked before the
  * first pixel with "kmem_alloc(...): failed with 3" (KERN_NO_SPACE).
  * ml_io_map_unmappable() allocates from kernel_map and is the call
  * initialize_screen() itself uses for this framebuffer in

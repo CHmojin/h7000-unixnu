@@ -79,7 +79,7 @@ walk's refusal tags (`root-magic`, `root-count`, `system-bounds`, `data-geometry
 `root-code`), which are CStrings because `fail()` prints them. GPT entry 39 (logfs) and 64 (userdata)
 are named in the comment above `clover_emmc_block_userdata_window()`'s declaration here and in
 `CloverSdhci`'s own `kLogfsFirstLba`/`kLogfsLastLba`/`kUserDataFirstLba`/`kUserDataLastLba` — logfs
-clover `12320768..12337151`, clover userdata `15795488..122142686`; h7000 userdata `0x2b8c00..0x1d7d6ff`. A media that claimed a partition the GPT does not
+clover `12320768..12337151`, clover userdata `15795488..122142686`; h7000 userdata `0x3800000..0x747bfde`. A media that claimed a partition the GPT does not
 describe would be a second card, and every filesystem above it would be reading the wrong bytes; that is
 the reason the window is checked against the card's own report before anything is published.
 

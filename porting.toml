@@ -400,6 +400,7 @@ procedure = [
 findings = [
   "No UniXNU WCN3990 component is selected for this board; the vendor DT only documents the Bluetooth side.",
   "package/prelink holds the vendored prelink wrapper for the iPadOS 16.6.1 20G81 kernelcache (Libm math-table inline pool); it is a packaging tool, not a driver, so this area records the change only because package/** is shared with it.",
+  "The package/prelink vendored emitter files had their UTF-8 BOM stripped (the JSON/XML reader in the tree is unaffected); no network code changed.",
 ]
 completion = [
   "Scanning, association, address configuration and sustained traffic pass.",
@@ -517,6 +518,7 @@ findings = [
   "patches/xnu/ios16-sparse-prelink-index.patch is adapted from UniXNU-pong (same XNU 8796 / iOS 16.6.1 20G81 generation). It adds the kalloc sparse-prelink index version marker and the macho_list-driven kalloc_type_view_parse path that the pinned XnuPrelink emitter needs to place the sparse header index in __PRELINK_TEXT padding.",
   "package/prelink is a vendored wrapper (linked as kits/h7000/prelink in the tree) around the pinned XnuPrelink c645d76 emit_prelink.py (copied unchanged as emit_prelink_orig.py, plus native_prelink.py) that only appends the 20G81 Libm math-table pool to MATH_LITERAL_POOLS. profile.toml [kernel.prelink] tool now names kits/h7000/prelink/emit_prelink.py, so the pinned submodule is not modified.",
   "The successful package run produced Mu-h7000.img, 201949184 bytes, sha256 62aafe8800e172e5e8b0a7ea99aec4d35590066868598a8a5903b9cbf3083e62: boot header v1, kernel field = gzip(SILICIUM_UEFI.fd, 3145920 bytes) followed by the 2852-byte h7000 DTB (model BBK S5 (h7000)), ramdisk field = payload.img (192 MiB). The firmware is built as DEBUG_CLANGPDB (RunPackageBuild selects debug), which keeps more serial output for the first boot.",
+  "The vendored package/prelink scripts (emit_prelink.py, emit_prelink_orig.py, native_prelink.py) were saved without the UTF-8 BOM so the tree copies are identical to the upstream c645d76 files except for the wrapper addition; the package workflow was re-triggered by the documentation commit.",
 ]
 completion = [
   "Kernel, payload and boot image build reproducibly and contain every declared input.",

@@ -87,7 +87,12 @@ dtb = "dts/h7000.dtb"
 # tags_offset 0x1e00000 would place it at 0x81e00000, inside a ramdisk loaded
 # at 0x81000000.
 [bootimg.image]
-base = 0
+# The edk2-msm H7000 boot image that boots on this unit carries
+# kernel_addr = ramdisk_addr = tags_addr = 0x10000000 (base 0x10000000 with
+# zero offsets). Our earlier image used base 0 and loaded the kernel at 0x8000,
+# where the ABL cannot execute it: the device stays at the BBK logo and returns
+# to fastboot. Keep the 0x10000000 base and the stock offsets below.
+base = 0x10000000
 kernel_offset = 0x00008000
 ramdisk_offset = 0x01000000
 tags_offset = 0x00000100

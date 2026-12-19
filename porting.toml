@@ -61,6 +61,7 @@ findings = [
   "The unit fastboot answers a 197 MiB boot image with Failed to load/authenticate boot image: 00000050 and the boot partition is 64 MiB (getvar partition-size:boot 0x4000000): board.toml [payload] size_mib is now 56 so the whole boot.img (kernel ~0.6 MiB + 56 MiB payload) fits under the boot partition, matching the SDM660 clover port.",
   "The stock boot/recovery images use header v1 with kernel_offset 0x8000, ramdisk_offset 0x1000000, tags_offset 0x100 and page 4096. The mkbootimg default tags_offset 0x1e00000 put the ABL DTB at 0x81e00000 inside the ramdisk at 0x81000000; board.toml [bootimg.image] now sets the stock offsets so the DTB lands at 0x80000100.",
   "dts/h7000.dts now carries qcom,msm-id = <324 0x0> and qcom,board-id = <8 0x0> in the root node, the two properties the unit h7000.dtb has and the ABL uses to match the appended tree to this board (msm-id 324 = SDA660, board-id 8 = MTP). The earlier h7000.dtb compiled from this repository lacked both.",
+  "Fastboot accepts the new 56 MiB image (Sending OKAY / Booting OKAY) but the unit stays in fastboot or shows the BBK logo: the previous image, built with base 0 and kernel_offset 0x8000, loads the kernel at 0x8000 where the ABL cannot run it. The reference H7000 UEFI image that boots on this unit has kernel_addr=ramdisk_addr=tags_addr=0x10000000, so [bootimg.image] base is now 0x10000000 (kernel at 0x10008000, ramdisk 0x11000000, tags 0x10000100).",
 ]
 completion = [
   "unixnu status resolves arch arm64, soc sdm660, OS ipados-16.6.1-20G81 and device h7000 with no missing source.",
@@ -575,6 +576,7 @@ findings = [
   "The resolved source lock unixnu.lock now pins h7000-android-dt to bc6b56d9fce81303a30f24e057e1044d2288b749 (CHmojin/h7000-4.19-kernel, overlay/arch/arm64/boot/dts/vendor/qcom/eebbk); the previous whyred pin d85fa37d was a tree that does not describe this board.",
   "The source pins in unixnu.lock are unchanged (CHmojin/h7000-4.19-kernel bc6b56d9); the corrected board documentation records the same revision.",
   "Hardware boot log 2026-12-19: first fastboot boot of Mu-h7000.img reported Sending OKAY/Booting OKAY, the device stayed in fastboot, and the following boot attempts refused any image (including the earlier 1.67 MiB UEFI build) with Failed to load/authenticate boot image: 00000050. A restart showed the installed old UEFI boot image and its Failed to Find an Operating System QR page; the new 197 MiB image was never actually booted.",
+  "Observed on the unit 2026-12-19: a fastboot boot that returns OKAY is followed by the device returning to fastboot or staying at the BBK logo; after a failed boot the same fastboot session refuses further loads with Failed to load/authenticate boot image: 00000050 until fastboot reboot bootloader. fastboot flash boot of the 56 MiB image reports OKAY but reboot goes straight back to fastboot. The old edk2-msm UEFI image showed the Failed to Find an Operating System QR page, so UEFI and the panel work on this unit; our uefi-sheng build does not reach a visible stage yet.",
 ]
 completion = [
   "Every claimed milestone has a reproducible command, a matching revision and an accessible log.",

@@ -1,11 +1,16 @@
 // SPDX-License-Identifier: BSD-3-Clause
 //
-// BBK S5 (h7000), Qualcomm SDM660.
+// BBK S5 (h7000), Qualcomm SDM660 (SDA660, qcom,msm-id = <324 0x0>, qcom,board-id = <8 0x0>).
 //
-// Hardware source: H7000-Dev/android_kernel_xiaomi_sdm660, lineage-15.1,
-// d85fa37dba33a7ad7a4f5435930cae06df18f7db.
-//   sdm636.dtsi          qcom,msm-id = <345 0x0>
-//   sdm660_h7000.dtsi   RAM, splash reservation, eMMC, UART, GIC, timer
+// Hardware source: the unit's own device tree from the H7000 UEFI firmware tree
+// (Platform/Bbkedu/sdm660/FdtBlob_compat/h7000.dtb, jsz0402-hash/edk2-msm):
+//   model "Qualcomm Technologies, Inc. SDA 660 PM660 + PM660L MTP"
+//   compatible qcom,sda660-mtp / qcom,sda660 / qcom,mtp; qcom,msm-id = <324 0>;
+//   qcom,board-id = <8 0>; memory 0x80000000 + 2 GiB and 0x100000000 + 0x7e3c0000;
+//   reserved-memory splash_region@9d400000 0x2400000 (label cont_splash_mem);
+//   eMMC sdhc_1 at 0xc0c4000; UART at 0xc170000; GICv3 0x17a00000/0x17b00000;
+//   timer 19.2 MHz; panel nt35597 dualctl-split (800x2176 per link -> 1600x2176);
+//   touch focaltech@38 on i2c@c175000.
 //
 // The shared SoC layer is soc/sdm660/dts/sdm660.dtsi (include_dirs = ["soc:dts"]).
 
@@ -14,18 +19,18 @@
 
 / {
     model = "BBK S5 (h7000)";
-    compatible = "xiaomi,h7000", "qcom,sdm636", "qcom,sdm660";
+    compatible = "bbk,h7000", "qcom,sda660", "qcom,sdm660";
 
-    // Low DRAM bank present on every h7000 variant (3/4/6 GB). The high bank
-    // starts at 0x100000000 and is not needed for the first boot. The ADT
-    // handoff requires exactly one contiguous memory range.
+    // The unit reports a 4 GB configuration: the low bank 0x80000000 + 2 GiB
+    // (the first boot describes only this range) and a high bank at
+    // 0x100000000 + 0x7e3c0000 that is left out of the ADT.
     memory@80000000 {
         device_type = "memory";
         reg = <0x0 0x80000000 0x0 0x80000000>;
     };
 
-    // Contiguous splash memory left by the vendor bootloader. The value is the
-    // same one the previous h7000 XNU work used (0x9d400000 + 36 MiB).
+    // Contiguous splash memory left by the vendor bootloader: the unit's
+    // reserved-memory splash_region@9d400000, 0x0 0x2400000 bytes.
     reserved-memory {
         #address-cells = <2>;
         #size-cells = <2>;

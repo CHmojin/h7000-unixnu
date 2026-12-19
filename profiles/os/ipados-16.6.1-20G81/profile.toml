@@ -1,4 +1,4 @@
-﻿["os"]
+["os"]
 "name" = "ipados-16.6.1-20G81"
 "darwin" = "22.6.0"
 "xnu_version" = "8796.141.3"

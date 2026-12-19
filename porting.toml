@@ -225,6 +225,7 @@ findings = [
   "drivers/H7000Sdhci/native/H7000Sdhci.cpp is the native UniXNU driver adapted from clover for the same SDCC1 block; its userdata window is already set to h7000 0x2b8c00..0x1d7d6ff.",
   "drivers/H7000Block/native/tests/h7000_block_host.cpp proves BlockCore.h request clamping, 9 refusal branches, and card-absolute LBA translations on the host.",
   "drivers/H7000Sdhci/native/tests/h7000_sdhci_host.cpp models the Qualcomm SDCC1 controller, inhibit/timeout handshakes, zero-dependency UEFI 2.8 GPT CRC32 verification, userdata write boundary clamping (0x2b8c00..0x1d7d6ff) and persistent log fencing.",
+  "The staged SDHCI/Block sources were renamed from the whyred spelling to H7000Sdhci/H7000Block (and their host test files) on 2026-12-19; the content is still the SDM660 clover/whyred adaptation and not a build input yet.",
 ]
 completion = [
   "GPT parse and capacity read match the device; OS and SystemOS windows stay inside userdata.",
@@ -267,6 +268,7 @@ findings = [
   "drivers/H7000Display/native carries the native UniXNU GOP presenter and IOMobileFramebuffer ABI, adapted from clover; it takes the mode from the firmware GOP, so 1080x2160 needs no constant.",
   "In the earlier h7000 XNU port (ios-h70002 patches 0176 and 0177), sweetfbtest=1 validated continuous splash scanout at 0x9d400000 + 36 MiB with a 4-bar test pattern (1080x2160, 4320 stride, 9331200 bytes) mapped via kernel_map uncached memory.",
   "drivers/H7000Display/native/tests/h7000_display_host.cpp models the 1080x2160 geometry within cont_splash_mem, GOP wire ABI structs, test pattern rendering, and NativeLegacyDisplay layer and scan state machines on the host.",
+  "The display host test was renamed to drivers/H7000Display/native/tests/h7000_display_host.cpp on 2026-12-19; the source content is unchanged.",
 ]
 completion = [
   "A known frame appears at 1080x2160 with correct colors.",
@@ -310,6 +312,7 @@ findings = [
   "Touch coordinates map and clamp to h7000's 1080x2160 panel; multi-touch F12 reports decode up to 10 contacts with stable slot IDs.",
   "Hardware reset timings (GPIO 66 low 20ms, high 200ms, 50ms settle; GPIO 67 IRQ input) implemented per vendor DT specification.",
   "drivers/H7000Input/native/tests/h7000_input_host.cpp models pin mappings, RMI4 PDT parsing, F12 multi-touch decoding, Novatek chip ID validation, and QUP v2 tag generation on host.",
+  "H7000Touch.c and the native input driver/tests were renamed to the H7000 spelling on 2026-12-19; the touch controller on this unit is FocalTech at 0x38 (dtb), not the Synaptics part the whyred files were written for, so the sources still need hardware constants.",
 ]
 completion = [
   "Touches map to the 1080x2160 panel; simultaneous contacts keep stable IDs and release events arrive.",
@@ -345,6 +348,7 @@ findings = [
   "Adreno740 and AdrenoMetal target SM8550 (A740) and are not compatible with the h7000 GPU.",
   "drivers/H7000Gpu/native is the clover Adreno driver adapted to h7000: the chip ID gate now expects 0x05000900 instead of a512's 0x05010200.",
   "drivers/H7000Gpu/native/tests/h7000_gpu_host.cpp models the Adreno 509 hardware identity (0x05000900), GPUCC (0x05065000), GDSCR GX/CX power state decoders, and LDO/MEM_ACC corner selection on host.",
+  "The staged GPU driver and host test were renamed to the H7000 spelling on 2026-12-19; the unit has Adreno 512, so the whyred-derived constants remain reference only.",
 ]
 completion = [
   "A known image renders through a GPU submission and is presented by the selected Metal client.",
@@ -407,6 +411,7 @@ procedure = [
 findings = [
   "No h7000 audio inventory exists yet.",
   "drivers/H7000Dsp/native is the clover ADSP driver; its SMEM 0x86000000 and doorbell 0x17911008 already match h7000, so the read-only first mode applies unchanged.",
+  "The staged DSP driver was renamed to the H7000 spelling on 2026-12-19; the content is unchanged.",
 ]
 completion = [
   "A declared route carries playback or capture and handles start/stop.",
@@ -425,7 +430,7 @@ evidence = [
 id = "power"
 status = "planned"
 components = []
-paths = ["drivers/H7000Power/**", "dts/**", "package/**"]
+paths = ["drivers/H7000Power/**", "drivers/H7000PMGR/**", "dts/**", "package/**"]
 inputs = [
   "PM660/PM660L PMIC pair, WLED backlight and battery.",
   "vcc_i2c is pm660_l11 and also powers the touch I2C pull-ups.",
@@ -439,6 +444,7 @@ procedure = [
 findings = [
   "Unbinding the DSX touch device disabled vcc_i2c and the pull-ups, after which reads returned floating 0xff. The rail must stay on while the controller is used.",
   "drivers/H7000Power/native and drivers/H7000PMGR/native are the native UniXNU PM660/PM660L and SDM660 clock-sequencing drivers adapted from clover; h7000's wired rails still have to be selected from dts/h7000.dts.",
+  "The staged power driver was renamed to the H7000 spelling on 2026-12-19; the PM660+PM660L rails still need checking against the unit dtb. drivers/H7000PMGR/native/H7000PMGR.cpp is also owned by this area (the power-manager driver).",
 ]
 completion = [
   "Battery readings and declared rails match the device; sleep/resume restores dependent peripherals.",

@@ -12,9 +12,9 @@ identity is checked by the emitter (prefix + sha256), so this wrapper only adds
 the pool to MATH_LITERAL_POOLS and leaves every other check in place. Nothing
 in the pinned submodule is modified.
 
-Note: the original emit_prelink.py imports `native_prelink` from a sibling
-module; this directory ships the same c645d76 copy so the wrapper works when
-copied into kits/H7000Prelink.
+This directory is device package/prelink, which the tree links as
+kits/h7000/prelink; the original emit_prelink.py and its sibling
+native_prelink.py are the unchanged c645d76 copies.
 """
 import sys
 from pathlib import Path

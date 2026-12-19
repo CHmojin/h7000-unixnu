@@ -465,7 +465,7 @@ evidence = []
 id = "packaging"
 status = "planned"
 components = ["XnuPrelink", "DarwinBoot"]
-paths = ["scripts/**", "patches/**", "kits/H7000Prelink/**", "package/**", "proprietary-files.txt"]
+paths = ["scripts/**", "patches/**", "package/**", "proprietary-files.txt"]
 inputs = [
   "iPad Pro (12.9-inch) (2nd generation) (iPad7,1) / iOS 16.6.1 / 20G81 IPSW supplied by the OS profile.",
   "Board platform seed through --unique-chip-id or UNIXNU_UNIQUE_CHIP_ID.",
@@ -497,7 +497,7 @@ findings = [
   "scripts/compile-records.py is the per-object record generator XNU's KCC = $(CCACHE) $(CC) hook expects: the workflow exports CCACHE so every C compile writes <object>.json before execv, which is what build-mockfs-fixture.py and build-libpthread-kernel.py replay. Without it the pinned UniXNU b936519 never leaves startup.o.json, unixnu build always takes its bootstrap pass, and the mockfs fixture archive is never compiled.",
   "patches/xnu/source-machine-layer.patch also adds nos_arm_asm nos_arm_pmap to the KERNEL_BASE group in config/MASTER.arm64.bcm2837: doconf only activates an option when its tag is in the kernel group, so the raw options lines alone left the arm64 assembly and pmap sources out of the link. apple_amcc stays inactive because xnu-8796 has no amcc_rorgn_*.c sources.",
   "patches/xnu/ios16-sparse-prelink-index.patch is adapted from UniXNU-pong (same XNU 8796 / iOS 16.6.1 20G81 generation). It adds the kalloc sparse-prelink index version marker and the macho_list-driven kalloc_type_view_parse path that the pinned XnuPrelink emitter needs to place the sparse header index in __PRELINK_TEXT padding.",
-  "kits/H7000Prelink is a vendored wrapper around the pinned XnuPrelink c645d76 emit_prelink.py (copied unchanged as emit_prelink_orig.py, plus native_prelink.py) that only appends the 20G81 Libm math-table pool to MATH_LITERAL_POOLS. profile.toml [kernel.prelink] tool now names kits/H7000Prelink/emit_prelink.py, so the pinned submodule is not modified.",
+  "package/prelink is a vendored wrapper (linked as kits/h7000/prelink in the tree) around the pinned XnuPrelink c645d76 emit_prelink.py (copied unchanged as emit_prelink_orig.py, plus native_prelink.py) that only appends the 20G81 Libm math-table pool to MATH_LITERAL_POOLS. profile.toml [kernel.prelink] tool now names kits/h7000/prelink/emit_prelink.py, so the pinned submodule is not modified.",
 ]
 completion = [
   "Kernel, payload and boot image build reproducibly and contain every declared input.",

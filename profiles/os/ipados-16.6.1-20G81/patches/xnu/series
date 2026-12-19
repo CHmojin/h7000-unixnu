@@ -23,6 +23,7 @@ arch:../../../patches/xnu/native-4k-bootstrap-capacity.patch
 arch:../../../patches/xnu/native-4k-signature-hash-cache.patch
 arch:../../../patches/xnu/native-4k-user-abi.patch
 device:patches/xnu/native-aes-personality.patch
+device:patches/xnu/ios16-sparse-prelink-index.patch
 arch:../../../patches/xnu/native-arm-pan.patch
 arch:../../../patches/xnu/native-dt-panic-region.patch
 arch:../../../patches/xnu/native-lookup-trace.patch

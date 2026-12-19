@@ -21,7 +21,7 @@
 
 ["kernel"."prelink"]
 "tool" = "kits/XnuPrelink/emit_prelink.py"
-"kernel" = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+"kernel" = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped"
 # sha256 of the decompressed arm64 kernelcache of iPad7,1 16.6.1 (20G81), read from Apple's restore IPSW (computed 2026-12-19; matches the d260defc pin other boards use).
 "kernelcache_sha256" = "d260defcc2eaac258fd3a2234454dda46791dae45e97608c5416f9ba8fd366e9"
 # The H7000 is ARMv8.0 (Kryo 260) without pointer authentication, matching arm64.

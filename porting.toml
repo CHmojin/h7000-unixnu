@@ -53,6 +53,7 @@ findings = [
   ".githooks/pre-push runs the current upstream porting-record check with the previous remote main as the base before a push, so a commit that would leave the gate red stays local; enable it with git config core.hooksPath .githooks.",
   "The iOS 16 profile series now carries 58 patches: the upstream arm64 list with six 8796-adapted copies, three 10063-only omissions, three toolchain-compatibility fixes for the removed auto-var-init flag, the uio stack buffer alignment and the iig kernelContent field, and the non-Apple arm64 kpc and pmap stubs that 8796 lacks once nos_arm_asm and the debug sched-hygiene path are active.",
   "The device-tree provenance source is CHmojin/h7000-4.19-kernel (overlay/arch/arm64/boot/dts/vendor/qcom/eebbk, commit bc6b56d9); feeds.toml and unixnu.lock point at it and the H7000 board DTS copies live in this repository.",
+  "The iOS 16 (XNU 8796) kernel link output is mach.development.bcm2837.unstripped; the .unstripped.noctf name belongs to xnu-10063 (iPadOS 17) and is not produced by 8796, so the vendored ipados-16.6.1-20G81 profile names the .unstripped path. A build with the .noctf path compiled the kernel but failed at the prelink step reporting the kernel output not found (run unixnu build kernel first).",
 ]
 completion = [
   "unixnu status resolves arch arm64, soc sdm660, OS ipados-16.6.1-20G81 and device h7000 with no missing source.",

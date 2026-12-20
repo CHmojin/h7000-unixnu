@@ -63,11 +63,14 @@ size_mib = 56
 loader = "firmware"
 title = "UniXNU"
 dram_size = "0x80000000"
-panic_screen = true
+# panic_screen is off for this run: stage 1/2 bars already show the kernel
+# reaches the MMU enable, and the panic renderer shares the padding after the
+# probe caves with the stage-3 reset (panic screen is 0xa1f bytes but only
+# 0x9d0 remain once stage 3 is enabled, so the vendor tool refuses both).
 # Entry probe stage 3: after the MMU is on the kernel waits 6 s, then resets
 # with PSCI SYSTEM_RESET. A reboot after that delay proves the CPU got through
-# the MMU enable; no reboot means it stopped there. The blue/magenta bars
-# (stage 1/2) are already visible on the unit with panic_screen alone.
+# the MMU enable; no reboot means it stopped there.
+panic_screen = false
 entry_probe_reset_delay = 6
 kernel_args = ["-v", "serial=3", "debug=0x14e"]
 

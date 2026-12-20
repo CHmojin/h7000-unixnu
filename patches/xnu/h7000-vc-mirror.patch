@@ -31,20 +31,23 @@
  /**
 --- a/pexpert/arm/pe_init.c
 +++ b/pexpert/arm/pe_init.c
-@@ -512,7 +512,15 @@
+@@ -512,11 +512,14 @@
  	 */
  	check_for_panic_log();
  
 -	if (PE_state.video.v_display) {
+-		PE_initialize_console(&PE_state.video, kPEGraphicsMode);
+-	} else {
+-		PE_initialize_console(&PE_state.video, kPETextMode);
+-	}
 +	/*
-+	 * iBoot passes Video.v_display = 0 (text mode) when the boot-args contain
-+	 * "-v". DarwinBoot always reports a graphics-mode framebuffer
-+	 * (v_display = 1), and nothing in this tree ever asks for kPETextScreen,
-+	 * so "-v" would never draw a character. Honour "-v" the way iBoot does.
++	 * H7000: DarwinBoot always reports v_display = 1 (a graphics-mode GOP
++	 * framebuffer) and there is no display driver yet, so text draws are never
++	 * enabled in kPEGraphicsMode. Always use the text console; initialize_screen()
++	 * maps the GOP framebuffer while the VM is still bootstrapping. -v alone did
++	 * not select it on the device.
 +	 */
-+	int verbose_boot = 0;
-+	if (PE_state.video.v_display &&
-+	    !PE_parse_boot_argn("-v", &verbose_boot, sizeof(verbose_boot))) {
- 		PE_initialize_console(&PE_state.video, kPEGraphicsMode);
- 	} else {
- 		PE_initialize_console(&PE_state.video, kPETextMode);
++	PE_initialize_console(&PE_state.video, kPETextMode);
+ }
+ 
+ int

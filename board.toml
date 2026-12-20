@@ -63,13 +63,10 @@ size_mib = 56
 loader = "firmware"
 title = "UniXNU"
 dram_size = "0x80000000"
-# panic_screen is on for this run and the reset probe is off: the two share the
-# padding after the probe caves and do not both fit (panic screen 0xa1f bytes,
-# stage 3 leaves 0x9d0). The kernel reached _load_init_program (launchd exec) and
-# then reset about 12 s after the bars; this run draws any panic() message or the
-# common panic funnel on the frame buffer instead of rebooting, so the next
-# screen shows whether root/launchd failed and why.
-panic_screen = true
+# The entry probe (which paints the stage bars over the console text) is off
+# for this run: panic_screen = false and no entry_probe_reset_delay, so the
+# payload gets no probe patch and the XNU text console can show its full log.
+panic_screen = false
 kernel_args = ["-v", "serial=3", "vc_mirror=1", "debug=0x14e"]
 
 [payload.adt]

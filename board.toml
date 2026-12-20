@@ -71,11 +71,11 @@ dram_size = "0x80000000"
 # with PSCI SYSTEM_RESET. A reboot after that delay proves the CPU got through
 # the MMU enable; no reboot means it stopped there.
 panic_screen = false
-# Stage 4: after the MMU is on, wait 6 s and reset right after _machine_init is
-# called from _kernel_bootstrap. The _sched_init point rebooted, so scheduler
-# initialization ran; this bisects the machine-dependent init that follows.
+# Stage 4: after the MMU is on, wait 6 s and reset right after _thread_init is
+# called from _kernel_bootstrap. The _machine_init point rebooted, so the
+# machine-dependent init ran; this bisects the task/thread init that follows.
 entry_probe_reset_delay = 6
-entry_probe_reset_after = "_machine_init"
+entry_probe_reset_after = "_thread_init"
 entry_probe_reset_in = "_kernel_bootstrap"
 kernel_args = ["-v", "serial=3", "debug=0x14e"]
 

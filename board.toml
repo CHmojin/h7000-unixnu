@@ -71,7 +71,13 @@ dram_size = "0x80000000"
 # with PSCI SYSTEM_RESET. A reboot after that delay proves the CPU got through
 # the MMU enable; no reboot means it stopped there.
 panic_screen = false
+# Stage 4: after the MMU is on, wait 6 s and reset right after _arm_vm_init is
+# called from _arm_init. A reboot answers that one question: did the kernel
+# reach the call site? The stage-3 run already rebooted, so the MMU enable
+# completed; this bisects the code between it and arm_init.
 entry_probe_reset_delay = 6
+entry_probe_reset_after = "_arm_vm_init"
+entry_probe_reset_in = "_arm_init"
 kernel_args = ["-v", "serial=3", "debug=0x14e"]
 
 [payload.adt]

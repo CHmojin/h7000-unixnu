@@ -63,20 +63,13 @@ size_mib = 56
 loader = "firmware"
 title = "UniXNU"
 dram_size = "0x80000000"
-# panic_screen is off for this run: stage 1/2 bars already show the kernel
-# reaches the MMU enable, and the panic renderer shares the padding after the
-# probe caves with the stage-3 reset (panic screen is 0xa1f bytes but only
-# 0x9d0 remain once stage 3 is enabled, so the vendor tool refuses both).
-# Entry probe stage 3: after the MMU is on the kernel waits 6 s, then resets
-# with PSCI SYSTEM_RESET. A reboot after that delay proves the CPU got through
-# the MMU enable; no reboot means it stopped there.
-panic_screen = false
-# Stage 4: after the MMU is on, wait 6 s and reset right after _load_init_program
-# is called from _bsdinit_task. The _vfs_mountroot point rebooted, so the root
-# mount call ran; this asks whether the kernel reaches the userland exec entry.
-entry_probe_reset_delay = 6
-entry_probe_reset_after = "_load_init_program"
-entry_probe_reset_in = "_bsdinit_task"
+# panic_screen is on for this run and the reset probe is off: the two share the
+# padding after the probe caves and do not both fit (panic screen 0xa1f bytes,
+# stage 3 leaves 0x9d0). The kernel reached _load_init_program (launchd exec) and
+# then reset about 12 s after the bars; this run draws any panic() message or the
+# common panic funnel on the frame buffer instead of rebooting, so the next
+# screen shows whether root/launchd failed and why.
+panic_screen = true
 kernel_args = ["-v", "serial=3", "debug=0x14e"]
 
 [payload.adt]

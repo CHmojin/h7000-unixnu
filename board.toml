@@ -71,11 +71,11 @@ dram_size = "0x80000000"
 # with PSCI SYSTEM_RESET. A reboot after that delay proves the CPU got through
 # the MMU enable; no reboot means it stopped there.
 panic_screen = false
-# Stage 4: after the MMU is on, wait 6 s and reset right after _vm_mem_bootstrap is
-# called from _kernel_bootstrap. The _machine_startup point rebooted, so arm_init
-# and _machine_startup ran; this bisects kernel_bootstrap.
+# Stage 4: after the MMU is on, wait 6 s and reset right after
+# _kernel_startup_initialize_upto is called from _kernel_bootstrap. The
+# _vm_mem_bootstrap point rebooted, so VM bootstrap ran; this bisects further.
 entry_probe_reset_delay = 6
-entry_probe_reset_after = "_vm_mem_bootstrap"
+entry_probe_reset_after = "_kernel_startup_initialize_upto"
 entry_probe_reset_in = "_kernel_bootstrap"
 kernel_args = ["-v", "serial=3", "debug=0x14e"]
 

@@ -70,7 +70,7 @@ dram_size = "0x80000000"
 # common panic funnel on the frame buffer instead of rebooting, so the next
 # screen shows whether root/launchd failed and why.
 panic_screen = true
-kernel_args = ["-v", "serial=3", "debug=0x14e"]
+kernel_args = ["-v", "serial=3", "vc_mirror=1", "debug=0x14e"]
 
 [payload.adt]
 # Software platform identity, not an Apple chip ID. The board seed is supplied

@@ -71,13 +71,14 @@ dram_size = "0x80000000"
 # with PSCI SYSTEM_RESET. A reboot after that delay proves the CPU got through
 # the MMU enable; no reboot means it stopped there.
 panic_screen = false
-# Stage 4: after the MMU is on, wait 6 s and reset right after
-# _kernel_thread_create is called from _kernel_bootstrap. The _thread_init
-# point rebooted, so thread and workq/turnstiles/exception init ran; this
-# bisects the creation of the first kernel thread before _load_context.
+# Stage 4: reset at the call site in _load_context before it invokes
+# _machine_load_context (entry_probe_reset_before, no delay). The
+# _kernel_thread_create point rebooted, so the first kernel thread was created;
+# this asks whether _load_context reaches the final context-switch call.
 entry_probe_reset_delay = 6
-entry_probe_reset_after = "_kernel_thread_create"
-entry_probe_reset_in = "_kernel_bootstrap"
+entry_probe_reset_after = "_machine_load_context"
+entry_probe_reset_in = "_load_context"
+entry_probe_reset_before = true
 kernel_args = ["-v", "serial=3", "debug=0x14e"]
 
 [payload.adt]

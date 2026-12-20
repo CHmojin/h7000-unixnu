@@ -71,12 +71,13 @@ dram_size = "0x80000000"
 # with PSCI SYSTEM_RESET. A reboot after that delay proves the CPU got through
 # the MMU enable; no reboot means it stopped there.
 panic_screen = false
-# Stage 4: after the MMU is on, wait 6 s and reset right after
-# _idle_thread_create is called from _kernel_bootstrap_thread. The call-site
-# point before _machine_load_context rebooted, so _load_context got to the
-# context-switch call; this is the first point inside the switched-to thread.
+# Stage 4: after the MMU is on, wait 6 s and reset right after _PE_init_iokit is
+# called from _kernel_bootstrap_thread. The _idle_thread_create point inside the
+# first kernel thread rebooted, so the context switch into thread0 and the early
+# calls (sched_startup, thread_daemon_init, kstartup phases) ran; this bisects
+# the IOKit/platform bring-up before initialize_screen.
 entry_probe_reset_delay = 6
-entry_probe_reset_after = "_idle_thread_create"
+entry_probe_reset_after = "_PE_init_iokit"
 entry_probe_reset_in = "_kernel_bootstrap_thread"
 kernel_args = ["-v", "serial=3", "debug=0x14e"]
 

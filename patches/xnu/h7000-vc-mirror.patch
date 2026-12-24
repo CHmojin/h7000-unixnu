@@ -31,7 +31,7 @@
  /**
 --- a/osfmk/console/video_console.c
 +++ b/osfmk/console/video_console.c
-@@ -2835,7 +2835,16 @@
+@@ -2835,7 +2835,18 @@
  		 *  If VM is up, we are given a virtual address, unless b0 is set to indicate physical.
  		 */
  		newVideoVirt = boot_vinfo->v_baseAddr;
@@ -43,12 +43,23 @@
 + * present. Without mapping, initialize_screen() treats that physical address
 + * as a virtual address and every vc write faults; the firmware screen keeps
 + * showing through. Treat any low (<4 GiB) framebuffer base as physical.
++ * Also use WCOMB (Normal Non-Cacheable) instead of IO (Device-nGnRnE):
++ * on this SoC Device-nGnRnE writes to the framebuffer are dropped.
 + */
 +		makeMapping = (kernel_map == VM_MAP_NULL) || (0 != (1 & newVideoVirt)) ||
 +		    (newVideoVirt < (vm_offset_t)0x100000000ULL);
  		if (makeMapping) {
  			newVideoVirt = 0;
  			new_vinfo.v_physaddr = boot_vinfo->v_baseAddr & ~3UL;           /* Get the physical address */
+@@ -2855,7 +2866,7 @@
+ 			gc_acquired = TRUE;
+ 		} else {
+ 			if (makeMapping) {
+-#if HAS_UCNORMAL_MEM
++#if HAS_UCNORMAL_MEM || defined(__arm64__)
+ 				/*
+ 				 * Framebuffers would normally use VM_WIMG_RT, which
+ 				 * io_map doesn't support.  However this buffer is set up
 --- a/pexpert/arm/pe_init.c
 +++ b/pexpert/arm/pe_init.c
 @@ -512,11 +512,14 @@

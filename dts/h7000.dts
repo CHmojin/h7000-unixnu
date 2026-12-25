@@ -48,3 +48,18 @@
         };
     };
 };
+
+// The h7000 XNU build has MAX_CPU_CLUSTERS = 1 (no native-smp-type-clusters
+// patch). With cluster-type = "P" the topology parser maps P cores to physical
+// cluster 1, asserts phys_cluster_id <= MAX_CPU_CLUSTER_PHY_ID (0) and panics
+// inside ml_parse_cpu_topology() before any console exists. Drop the cluster
+// tags on this board so all cores run in one SMP cluster until the AMP/cluster
+// patch and its scheduler configuration are brought in.
+&cpu0 { /delete-property/ unixnu,cluster-type; };
+&cpu1 { /delete-property/ unixnu,cluster-type; };
+&cpu2 { /delete-property/ unixnu,cluster-type; };
+&cpu3 { /delete-property/ unixnu,cluster-type; };
+&cpu4 { /delete-property/ unixnu,cluster-type; };
+&cpu5 { /delete-property/ unixnu,cluster-type; };
+&cpu6 { /delete-property/ unixnu,cluster-type; };
+&cpu7 { /delete-property/ unixnu,cluster-type; };

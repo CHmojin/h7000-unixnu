@@ -31,7 +31,8 @@ procedure = [
   "python3 scripts/porting-record.py check --device ../UniXNU-h7000",
 ]
 findings = [
-  "The package workflow runs scripts/check-patches.py as a patch integrity step before the package step: a hunk header whose count is short makes git apply ignore the extra lines silently, which left kpc_pc_capture undefined while osfmk/arm64/kpc.c was present and compiled. The script resolves its default patches/ root from its own path, so it works from the workspace root.",
+   'dts/h7000.dts deletes unixnu,cluster-type from all eight /cpus nodes (inherited from soc/sdm660/dts/sdm660.dtsi) so the generated ADT omits cluster-type: with MAX_CPU_CLUSTERS = 1 the XNU ml_parse_cpu_topology() parser panics on cluster-type P before any console is initialized (see the cpu area finding).',
+     "The package workflow runs scripts/check-patches.py as a patch integrity step before the package step: a hunk header whose count is short makes git apply ignore the extra lines silently, which left kpc_pc_capture undefined while osfmk/arm64/kpc.c was present and compiled. The script resolves its default patches/ root from its own path, so it works from the workspace root.",
   "The unit h7000.dtb puts qcom,msm-id = <324 0x0> (SDA660) and qcom,board-id = <8 0x0>; the H7000 4.19 overlay (CHmojin/h7000-4.19-kernel) uses the same ids, so the board DTS declares sda660/sdm660.",
   "The previous h7000 XNU work used a contiguous splash buffer at 0x9d400000 + 36 MiB; the board DTS keeps the same reservation.",
   "The shared directory is a local SoC feed, not a copied core checkout: moving it later changes only feeds.toml and the pin.",
@@ -145,7 +146,7 @@ inputs = [
   "ARM generic timer at 19.2 MHz; PPI 1, 2, 3 and 0 with flags 0xf08.",
 ]
 configuration = [
-  "/cpus timebase-frequency = <19200000>; each CPU has device_type = \"cpu\", its MPIDR in reg, enable-method = \"psci\" and a cluster type (P for A73, E for A53).",
+  "/cpus timebase-frequency = <19200000>; each CPU has device_type = \"cpu\", its MPIDR in reg and enable-method = \"psci\"; dts/h7000.dts deletes unixnu,cluster-type on all eight cpu nodes because this kernel runs with MAX_CPU_CLUSTERS = 1.",
   "/psci compatible = \"arm,psci-1.0\", method = \"smc\".",
   "intc compatible = \"arm,gic-v3\", #interrupt-cells = <3>, two (address, size) register pairs and redistributor-stride = <0x0 0x20000>.",
 ]
@@ -154,7 +155,8 @@ procedure = [
   "python3 scripts/make-adt.py --dtb /tmp/h7000.dtb --os-profile profiles/os/ipados-16.6.1-20G81/profile.toml --board ../UniXNU-h7000/board.toml --unique-chip-id 0000000000000636 --data-ramdisk --trust-cache --output /tmp/h7000.adt",
 ]
 findings = [
-  "ArmCpu requires /arm-io/intc to carry the exact 11-byte compatible \"arm,gic-v3\" and exactly two register pairs, so the DTS keeps the distributor and redistributor ranges separate.",
+   'The kernel stops in ml_parse_cpu_topology() before any console exists when ADT CPU nodes carry cluster-type = P: with MAX_CPU_CLUSTERS = 1 (no native-smp-type-clusters patch) the parser computes phys_cluster_id = (cluster_type == P) = 1 and fails assert(phys_cluster_id <= MAX_CPU_CLUSTER_PHY_ID) (machine_routines.c:1045). PSCI-reset timing probes on the device located the panic at the cold.16 Assert call (0xfffffff0073dcd34); changing ADT cluster-type P bytes to E stopped the 41 s watchdog reset. dts/h7000.dts now deletes unixnu,cluster-type on cpu0-cpu7 so the ADT exports no cluster-type and all cores form one SMP cluster until native-smp-type-clusters.patch is integrated.',
+     "ArmCpu requires /arm-io/intc to carry the exact 11-byte compatible \"arm,gic-v3\" and exactly two register pairs, so the DTS keeps the distributor and redistributor ranges separate.",
   "The vendor GICR allocation is 0x100000 bytes, which covers eight 128 KiB frames; a smaller range would fail the ArmCpu probe.",
   "drivers/H7000ArmCpu/native is the SDM660 ArmCpu override from clover, kept for comparison; the catalog ArmCpu 93a5030 remains the build input.",
   "The board documentation and staged sources were corrected to the unit's own hardware facts (qcom,msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, userdata 512-byte LBA 0x3800000..0x747bfde); the staged driver code is unchanged in function but its comments/tests now describe this board instead of whyred.",

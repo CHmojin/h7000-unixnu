@@ -197,6 +197,7 @@ procedure = [
   "Run make-adt.py and confirm /chosen dram-base, dram-size and darwinboot-memory-size.",
 ]
 findings = [
+  "dts/h7000.dts removes unixnu,cluster-type from the /cpus nodes inherited from soc/sdm660/dts/sdm660.dtsi because ml_parse_cpu_topology() panics on P cores with MAX_CPU_CLUSTERS = 1; this board DTS CPU-topology cleanup does not change memory, storage, display, input, gpu, network, audio or power nodes/paths.",
   "The ADT generator accepts exactly one contiguous /memory range; the high 6 GB bank at 0x100000000 is omitted for the first boot.",
   "A 1 GiB owned window leaves the low firmware and bootloader allocations outside the XNU working set, as on clover.",
   "The board documentation and staged sources were corrected to the unit's own hardware facts (qcom,msm-id 324, 1600x2176 panel, FocalTech touch at 0x38, Adreno 512, userdata 512-byte LBA 0x3800000..0x747bfde); the staged driver code is unchanged in function but its comments/tests now describe this board instead of whyred.",
@@ -238,6 +239,7 @@ procedure = [
   "Verify capacity, GPT CRC and known sectors before enabling writes.",
 ]
 findings = [
+  "dts/h7000.dts removes unixnu,cluster-type from the /cpus nodes inherited from soc/sdm660/dts/sdm660.dtsi because ml_parse_cpu_topology() panics on P cores with MAX_CPU_CLUSTERS = 1; this board DTS CPU-topology cleanup does not change memory, storage, display, input, gpu, network, audio or power nodes/paths.",
   "h7000 is eMMC, not UFS: ShengUfs and the native UFS path do not apply.",
   "The device GPT read on 2026-12-19 gives userdata first LBA 0x3800000, last LBA 0x747bfde and 512-byte sectors; the previous whyred numbers (0x2b8c00 / 109643 MiB) were not this unit.",
   "drivers/H7000Sdhci/H7000Sdhci.c is the earlier h7000 polled SDHCI driver, staged with the H7000 guard; it verified PIO/SDMA reads, GPT parse and an HFSX mount on the phone.",
@@ -285,6 +287,7 @@ procedure = [
   "Select GopFramebuffer for the first boot, then add the native panel and backlight path after the platform is stable.",
 ]
 findings = [
+  "dts/h7000.dts removes unixnu,cluster-type from the /cpus nodes inherited from soc/sdm660/dts/sdm660.dtsi because ml_parse_cpu_topology() panics on P cores with MAX_CPU_CLUSTERS = 1; this board DTS CPU-topology cleanup does not change memory, storage, display, input, gpu, network, audio or power nodes/paths.",
   "The vendor stack is downstream MDP5/DSI, not the SM8550 SDE/DSI path used by ShengUfs-era components.",
   "The unit has Adreno 512 and no native GPU driver yet, so the first display output must not depend on the GPU.",
   "drivers/H7000Display/native carries the native UniXNU GOP presenter and IOMobileFramebuffer ABI, adapted from clover; it takes the mode from the firmware GOP, so 1080x2160 needs no constant.",
@@ -329,6 +332,7 @@ procedure = [
   "Add the BLSP1 QUP1 I2C node and a reusable DSX/NVT component, mapping contacts to panel coordinates.",
 ]
 findings = [
+  "dts/h7000.dts removes unixnu,cluster-type from the /cpus nodes inherited from soc/sdm660/dts/sdm660.dtsi because ml_parse_cpu_topology() panics on P cores with MAX_CPU_CLUSTERS = 1; this board DTS CPU-topology cleanup does not change memory, storage, display, input, gpu, network, audio or power nodes/paths.",
   "The old recovery DSX readiness test required vcc_i2c (pm660_l11) and the I2C pull-ups to stay powered; unbinding the device made later reads float at 0xff.",
   "The same-register read stream returned the PDT instead of repeating the entry; the reason is still open and is recorded for the new driver.",
   "drivers/H7000Touch/H7000Touch.c is the earlier probe source (TLMM bit-banged I2C, address scan) staged under the H7000 guard; the unit touch part is FocalTech at 0x38 on i2c_1.",
@@ -373,6 +377,7 @@ procedure = [
   "Use software rendering until an Adreno 5xx component exists.",
 ]
 findings = [
+  "dts/h7000.dts removes unixnu,cluster-type from the /cpus nodes inherited from soc/sdm660/dts/sdm660.dtsi because ml_parse_cpu_topology() panics on P cores with MAX_CPU_CLUSTERS = 1; this board DTS CPU-topology cleanup does not change memory, storage, display, input, gpu, network, audio or power nodes/paths.",
   "Adreno740 and AdrenoMetal target SM8550 (A740) and are not compatible with the h7000 GPU.",
   "drivers/H7000Gpu/native is the clover Adreno driver adapted to h7000: the chip ID gate expects 0x05000900 (Adreno 509) in the staged copy; the unit GPU is Adreno 512, so the gate still needs correcting.",
   "drivers/H7000Gpu/native/tests/h7000_gpu_host.cpp models the staged Adreno 509 identity (0x05000900), GPUCC (0x05065000), GDSCR GX/CX power state decoders, and LDO/MEM_ACC corner selection on host.",
@@ -412,6 +417,7 @@ procedure = [
   "Add the WCN3990 firmware and a reusable component after storage and display are stable.",
 ]
 findings = [
+  "dts/h7000.dts removes unixnu,cluster-type from the /cpus nodes inherited from soc/sdm660/dts/sdm660.dtsi because ml_parse_cpu_topology() panics on P cores with MAX_CPU_CLUSTERS = 1; this board DTS CPU-topology cleanup does not change memory, storage, display, input, gpu, network, audio or power nodes/paths.",
   "No UniXNU WCN3990 component is selected for this board; the vendor DT only documents the Bluetooth side.",
   "package/prelink holds the vendored prelink wrapper for the iPadOS 16.6.1 20G81 kernelcache (Libm math-table inline pool); it is a packaging tool, not a driver, so this area records the change only because package/** is shared with it.",
   "The package/prelink vendored emitter files had their UTF-8 BOM stripped (the JSON/XML reader in the tree is unaffected); no network code changed.",
@@ -443,6 +449,7 @@ procedure = [
   "Follow the audio guide after the platform, storage and display milestones.",
 ]
 findings = [
+  "dts/h7000.dts removes unixnu,cluster-type from the /cpus nodes inherited from soc/sdm660/dts/sdm660.dtsi because ml_parse_cpu_topology() panics on P cores with MAX_CPU_CLUSTERS = 1; this board DTS CPU-topology cleanup does not change memory, storage, display, input, gpu, network, audio or power nodes/paths.",
   "No h7000 audio inventory exists yet.",
   "drivers/H7000Dsp/native is the clover ADSP driver; its SMEM 0x86000000 and doorbell 0x17911008 already match h7000, so the read-only first mode applies unchanged.",
   "The staged DSP driver was renamed to the H7000 spelling on 2026-12-19; the content is unchanged.",
@@ -479,6 +486,7 @@ procedure = [
   "Add power sequencing after the firmware port exposes SPMI, then connect backlight and touch rails.",
 ]
 findings = [
+  "dts/h7000.dts removes unixnu,cluster-type from the /cpus nodes inherited from soc/sdm660/dts/sdm660.dtsi because ml_parse_cpu_topology() panics on P cores with MAX_CPU_CLUSTERS = 1; this board DTS CPU-topology cleanup does not change memory, storage, display, input, gpu, network, audio or power nodes/paths.",
   "Unbinding the DSX touch device disabled vcc_i2c and the pull-ups, after which reads returned floating 0xff. The rail must stay on while the controller is used.",
   "drivers/H7000Power/native and drivers/H7000PMGR/native are the native UniXNU PM660/PM660L and SDM660 clock-sequencing drivers adapted from clover; h7000's wired rails still have to be selected from dts/h7000.dts.",
   "The staged power driver was renamed to the H7000 spelling on 2026-12-19; the PM660+PM660L rails still need checking against the unit dtb. drivers/H7000PMGR/native/H7000PMGR.cpp is also owned by this area (the power-manager driver).",

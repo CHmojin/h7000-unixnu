@@ -6,7 +6,7 @@ index 2b14eda..61a4af2 100644
      "     'IOClass'         = IOPanicPlatform;"
      "     'IOProviderClass' = IOPlatformExpertDevice;"
      "     'IOProbeScore'    = 0:32;"
-+    "   },"
++    "   }"
 +#if defined(XNU_NATIVE_AES) && XNU_NATIVE_AES
 +    "   ,{"
 +    "     'IOClass'         = NativeAES;"

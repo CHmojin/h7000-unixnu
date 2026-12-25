@@ -48,9 +48,18 @@
 ["adt"."chosen"."u32"]
 "certificate-production-status" = 0
 "effective-production-status-ap" = 0
-"certificate-security-mode" = 1
-"effective-security-mode-sep" = 1
+"certificate-security-mode" = 0
+"effective-security-mode-sep" = 0
+"effective-security-mode-ap" = 0
 "amfi-only-platform-code" = 1
+"mix-n-match-prevention-status" = 0
+"security-domain" = 1
+"chip-epoch" = 0
+"secure-boot-level" = 0
+
+["adt"."chosen"."bytes"]
+"boot-manifest-hash" = "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f30"
+"previous-stage-manifest-hash" = "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f30"
 
 ["adt"."product"]
 

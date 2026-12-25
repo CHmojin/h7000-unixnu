@@ -60,9 +60,12 @@ jobs:
         # The iOS 16 profile lives in this repository, not in UniXNU; install
         # it before defconfig and release resolve [board] os_profile. Its
         # series also names the 8796-adapted patches in device/patches.
+        # Also install the 20G81-measured IOAESAccelerator absolute bindings
+        # for SoftwareAES (the upstream default .S holds 17.7.11 addresses).
         run: |
-          mkdir -p UniXNU/profiles/os
+          mkdir -p UniXNU/profiles/os UniXNU/scripts/data
           cp -a device/profiles/os/. UniXNU/profiles/os/
+          cp -a device/scripts/data/native-aes-original-bindings.S UniXNU/scripts/data/native-aes-original-bindings.S
       - name: tools
         run: |
           brew install dtc llvm lld cmake mtools unifdef tcsh blacktop/tap/ipsw

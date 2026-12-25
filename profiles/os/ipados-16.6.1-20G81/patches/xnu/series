@@ -64,4 +64,5 @@ arch:../../../patches/xnu/zzy-staged-system-apps.patch
 arch:../../../patches/xnu/zzyb-native-cryptex-os-view.patch
 arch:../../../patches/xnu/zzyc-owner-skip-launch-constraints.patch
 device:patches/xnu/h7000-vc-mirror.patch
+device:patches/xnu/h7000-boot-fixups.patch
 # omitted for 8796: zzz-boot-progress.patch

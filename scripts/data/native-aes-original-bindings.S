@@ -41,3 +41,6 @@
 .set __ZNK16IOAESAccelerator11getWorkLoopEv, 0xfffffff0048199f4
 .globl __ZNK16IOAESAccelerator12getMetaClassEv
 .set __ZNK16IOAESAccelerator12getMetaClassEv, 0xfffffff0048190c4
+
+.globl __ZN16IOAESAccelerator10gMetaClassE
+.set __ZN16IOAESAccelerator10gMetaClassE, 0xfffffff006a50f10

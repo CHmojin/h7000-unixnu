@@ -22,6 +22,8 @@ configuration = [
   "config_fragments = arch:configs/common.config, soc:configs/sdm660.config, os:configs/ios.config; configs/h7000_defconfig applies the board overrides last.",
   "patch_series = arch, soc, os and device series in that order; the soc and device series are empty for now.",
   "dts/h7000.dts includes soc:dts/sdm660.dtsi; the board owns RAM, the splash reservation and the product compatible.",
+  "Bring-up 20G81 fixes: native-aes-personality double comma removed; h7000_defconfig enables CONFIG_XNU_DT_PANIC_REGION (DT pram instead of BCM2837 0x3C0FC000); device:patches/xnu/h7000-boot-fixups.patch guards ml_get_cpu_number_local (-1 to 0 fallback) and IODTMapOneInterrupt NULL parent; profile.toml /chosen adds AppleImage4 mix-n-match, secure-boot-level=0 and boot-manifest-hash keys; package.yml installs 20G81-measured scripts/data/native-aes-original-bindings.S into UniXNU/scripts/data before build so SoftwareAES binds the emitted IOCryptoAcceleratorFamily methods.",
+  "Bring-up 20G81 fixes: native-aes-personality double comma removed; h7000_defconfig enables CONFIG_XNU_DT_PANIC_REGION (DT pram instead of BCM2837 0x3C0FC000); device:patches/xnu/h7000-boot-fixups.patch guards ml_get_cpu_number_local (-1 to 0 fallback) and IODTMapOneInterrupt NULL parent; profile.toml /chosen adds AppleImage4 mix-n-match, secure-boot-level=0 and boot-manifest-hash keys; package.yml installs 20G81-measured scripts/data/native-aes-original-bindings.S into UniXNU/scripts/data before build so SoftwareAES binds the emitted IOCryptoAcceleratorFamily methods.",
 ]
 procedure = [
   "From the UniXNU checkout: scripts/check-h7000.sh (dtc, make-adt.py, unixnu defconfig, unixnu status, unixnu tree and porting-record.py check; CHECK_FETCH=1 adds unixnu fetch).",

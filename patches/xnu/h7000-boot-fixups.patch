@@ -1,15 +1,16 @@
---- a/osfmk/arm/machine_routines.c
-+++ b/osfmk/arm/machine_routines.c
+diff --git a/osfmk/arm64/machine_routines.c b/osfmk/arm64/machine_routines.c
+--- a/osfmk/arm64/machine_routines.c
++++ b/osfmk/arm64/machine_routines.c
 @@ -1225,7 +1225,15 @@
  	MRS(mpidr_el1_value, "MPIDR_EL1");
  	cpu_id = ml_get_cpu_number((uint32_t)mpidr_el1_value);
  
 -	assert(cpu_id <= (unsigned int)ml_get_max_cpu_number());
 +	/*
-+	 * H7000: Kryo 260's MPIDR does not always match the EDT `reg` phys_id
-+	 * recorded in topology_info.cpus. Returning (unsigned)-1 here makes
-+	 * callers such as _do_cacheid() index before cpus[] and fault before
-+	 * any console is up. Fall back to CPU 0 and skip the unsigned assert.
++	 * H7000: Kryo 260's MPIDR does not always match the EDT phys_id recorded
++	 * in topology_info.cpus. Returning (unsigned)-1 makes callers such as
++	 * _do_cacheid() index before cpus[] and fault before the console is up.
++	 * Fall back to CPU 0 instead of asserting or returning -1.
 +	 */
 +	if ((int)cpu_id < 0 || cpu_id > (unsigned int)ml_get_max_cpu_number()) {
 +		cpu_id = 0;
@@ -17,6 +18,7 @@
  
  	return cpu_id;
  }
+diff --git a/iokit/Kernel/IODeviceTreeSupport.cpp b/iokit/Kernel/IODeviceTreeSupport.cpp
 --- a/iokit/Kernel/IODeviceTreeSupport.cpp
 +++ b/iokit/Kernel/IODeviceTreeSupport.cpp
 @@ -599,6 +599,14 @@

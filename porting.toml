@@ -112,6 +112,7 @@ procedure = [
   "Fill [firmware.image] with the official archive URL, size and hashes, then list every extracted input in proprietary-files.txt.",
 ]
 findings = [
+  "scripts/data/native-aes-original-bindings.S added and copied by package.yml into UniXNU/scripts/data so SoftwareAES binds 20G81-measured IOAESAccelerator method addresses (fixes NativeAES parent constructor pointer).",
   "scripts/check-patches.py verifies every hunk count in patches/, so a short header cannot drop lines from a patched source again; its default root is resolved from the script location, because the workflow calls it from the workspace root where a relative patches/ does not exist.",
   "scripts/compile-records.py is a host-side build hook for the XNU CCACHE slot, not a packaged input; package.sh, make-adt.py and the firmware checks are unchanged.",
   "CHmojin/uefi-h7000 builds the h7000 SDM660 platform without Binaries/<device> DXEs: GOP over the ABL framebuffer, FDT memory expansion, UniXNU RamDisk and DarwinBoot. The last local build produced a 0x300000-byte SILICIUM_UEFI.fd and it has not run on the phone yet.",
@@ -528,6 +529,7 @@ procedure = [
   "scripts/package.sh --os ipados-16.6.1-20G81 --uefi ../uefi-h7000",
 ]
 findings = [
+  "patches/xnu/native-aes-personality.patch comma fixed; patches/xnu/h7000-boot-fixups.patch added to profile series (osfmk/arm64/machine_routines.c and IODTMapOneInterrupt guards); scripts/data/native-aes-original-bindings.S and package.yml prelink asset installation added.",
   "patches/xnu/h7000-vc-mirror.patch (adapted from the evb10 port) is listed last in the iOS 16 series: PE_create_console always selects kPETextMode (DarwinBoot reports Video.v_display=1, so the text console was never enabled; the -v check did not select it on the device), initialize_screen treats a <4 GiB framebuffer base as physical so ml_io_map_unmappable maps the GOP framebuffer that DarwinBoot passes as a low physical address while kernel_map is already up (vc writes otherwise fault and the firmware image stays on screen), uses VM_WIMG_WCOMB (Normal Non-Cacheable) for the framebuffer mapping because Device-nGnRnE writes are dropped on this SoC, and the TUNABLE_WRITEABLE boot-arg vc_mirror=1 mirrors every console character to the framebuffer while serial=3 keeps the UART console; board.toml kernel_args carries vc_mirror=1 and panic_screen is off so the entry-probe bars do not cover the console text.",
   "patches/xnu/arm64-nonapple-kpc-stub.patch declared +1,183 for a 189-line body, so git apply dropped the trailing int kpc_pc_capture and the final link reported that symbol undefined; the header is corrected to +1,189 and every patch is checked by scripts/check-patches.py, whose default root is the repository patches/ directory.",
   "patches/libpthread/ shadows the framework directory and carries explicit-kernel-address.patch plus xnu-8796-no-jit-entitlement.patch: the pinned libpthread is the iOS 17 drop and bsdthread_register calls proc_get_jit_entitled, which xnu-8796 does not have, so the component failed with 1 error generated in run 42922819047.",
@@ -582,6 +584,7 @@ procedure = [
   "Capture the first boot over UART, record the last confirmed checkpoint and attach the log to this area.",
 ]
 findings = [
+  "scripts/data/native-aes-original-bindings.S added as a static measured prelink asset (no runtime diagnostic script changed).",
   "scripts/check-patches.py reports the file and hunk whose declared counts differ from its body, turning a silent git apply truncation into a fail-fast step, and finds its own patches/ root so the workflow can run it from any directory.",
   "scripts/compile-records.py writes the per-object .o.json records that the kernel archive builders replay, so a bootstrap pass no longer stops before the mockfs fixture is compiled.",
   "The previous port proved the userdata GPT values and recovery touch but never reached a stable UniXNU boot.",

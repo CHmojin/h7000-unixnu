@@ -28,7 +28,7 @@ hardware. The first hardware boot is still the open work.
 | 7 | Porting record | **100%** | `porting.toml`, 13 areas, `porting-record.py check`, `scripts/check-h7000.sh` |
 | 8 | Firmware (UEFI) | **100%** | `CHmojin/uefi-h7000`; `DEBUG_CLANGPDB` FD `0x300000` bytes builds; not booted on hardware |
 | 9 | Driver sources (SDM660 clover family) | **100%** | all 11 clover drivers adapted under `drivers/H7000*/native/`; not build inputs |
-| 10 | Storage (eMMC / SDHCI) | **100%** | `H7000Sdhci` + `H7000Block` sources adapted; host models only |
+| 10 | Storage (eMMC / SDHCI) | **100%** (repository build input integrated; hardware boot test pending) | `h7000-emmc-storage.patch` adds `bsd/dev/h7000_emmc.c` to native XNU build and `IOFindBSDRoot` hook |
 | 11 | Display | **100%** | `H7000Display` native GOP presenter adapted; host model only |
 | 12 | Input (FocalTech touch) | **100%** | `H7000Input` source adapted; touch is FocalTech at 0x38, hardware constants still todo |
 | 13 | GPU (Adreno 512) | **25%** | source adapted from A509; Adreno 512 identity host-verified only |

@@ -4219,9 +4219,9 @@ new file mode 100644
 +		printf("H7000 SDHCI: no mapping for GCC sdcc1_apps\n");
 +		return ENXIO;
 +	}
-+	se.dma = (vm_offset_t)IOMalloc(BOUNCE_SIZE);
-+	if (!se.dma) {
-+		printf("H7000 SDHCI: no bounce buffer from IOMalloc\n");
++	if (kmem_alloc(kernel_map, &se.dma, BOUNCE_SIZE,
++	    KMA_DATA | KMA_ZERO, VM_KERN_MEMORY_IOKIT) != KERN_SUCCESS) {
++		printf("H7000 SDHCI: no bounce buffer from kmem_alloc\n");
 +		return ENOMEM;
 +	}
 +	{

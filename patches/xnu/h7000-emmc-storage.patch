@@ -2,7 +2,7 @@ diff --git a/bsd/dev/h7000_emmc.c b/bsd/dev/h7000_emmc.c
 new file mode 100644
 --- /dev/null
 +++ b/bsd/dev/h7000_emmc.c
-@@ -0,0 +1,4344 @@
+@@ -0,0 +1,4340 @@
 +/* Native XNU build integration of h7000 SDCC v5 eMMC driver.
 + * Derived from drivers/H7000Sdhci/H7000Sdhci.c with SDCC v5 offsets selected
 + * (ARM64_BOARD_CONFIG_LAVENDER sets the v5 vendor register offsets, NOT a different board).
@@ -1167,12 +1167,8 @@ new file mode 100644
 +static int
 +sdhci_read_pio(uint8_t index, uint32_t arg, uint32_t count, void *buf)
 +{
-+	const char *tag = (index == 8) ? "CMD8 EXT_CSD" :
-+	    ((count == 1) ? "CMD17 block" : "CMD18 block");
 +	int error;
 +	error = sdhci_read_pio_once(index, arg, count, buf);
-+	return error;
-+}
 +	return error;
 +}
 +

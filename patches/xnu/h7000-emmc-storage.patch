@@ -15,7 +15,7 @@ new file mode 100644
 +#include <sys/systm.h>
 +#include <sys/buf.h>
 +#include <sys/buf_internal.h>
-+extern void biodone(struct buf *);
++extern void buf_biodone(struct buf *);
 +#include <sys/conf.h>
 +#include <sys/disk.h>
 +#include <sys/errno.h>
@@ -273,10 +273,10 @@ new file mode 100644
 +static void
 +emmc_strategy(struct buf *bp)
 +{
-+    if (!g_ready) { bp->b_error = ENXIO; bp->b_flags |= B_ERROR; biodone(bp); return; }
++    if (!g_ready) { bp->b_error = ENXIO; bp->b_flags |= B_ERROR; buf_biodone(bp); return; }
 +    daddr64_t blk = bp->b_blkno;
 +    uint64_t nbytes = bp->b_bcount;
-+    uint8_t *dst = (uint8_t *)bp->b_data;
++    uint8_t *dst = (uint8_t *)bp->b_datap;
 +    uint64_t done = 0;
 +    while (done < nbytes) {
 +        uint64_t off = (uint64_t)blk * 512 + done;
@@ -293,12 +293,12 @@ new file mode 100644
 +        done += chunk;
 +    }
 +    bp->b_resid = 0;
-+    biodone(bp);
++    buf_biodone(bp);
 +    return;
 +ioerr:
 +    bp->b_error = EIO;
 +    bp->b_flags |= B_ERROR;
-+    biodone(bp);
++    buf_biodone(bp);
 +}
 +
 +static int
@@ -332,7 +332,7 @@ new file mode 100644
 +    .d_ttys = NULL,
 +    .d_select = eno_select,
 +    .d_mmap = eno_mmap,
-+    .d_strat = NULL,
++    .d_strategy = eno_strat,
 +    .d_type = D_DISK,
 +    .d_reserved_1 = NULL,
 +    .d_reserved_2 = NULL,
